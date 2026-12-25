@@ -1,0 +1,28 @@
+# Android build output
+android-app/build/
+*.apk
+*.aab
+*.dex
+*.class
+
+# Signing — never commit keys
+*.keystore
+*.jks
+
+# Footage — Release-only, never git
+*.mp4
+*.webm
+
+# Emulator / local test artifacts
+*.avd/
+*.log
+emu.log
+record*.log
+frame-*.png
+fight-frame-*.png
+
+# OS / editor
+.DS_Store
+.idea/
+*.iml
+.vscode/
