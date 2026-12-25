@@ -18,8 +18,9 @@ ships with the release assets.*
 
 ## Status — straight talk
 
-Current build: **v1.2.2** (2026-12-25, versionCode 5 — slab bounds
-clamp + placement overlap fix over v1.2.1; package unchanged).
+Current build: **v1.3.0** (2026-12-25, versionCode 6 — all six
+fighters as bundled 3D models + locked roster stats; package
+unchanged, installs over v1.2.2).
 Emulator-verified: installs,
 launches, plays select → placement → locked arena → live fight, no
 crashes. **Not yet tested on a real Fold7** — that install is the first
@@ -37,8 +38,8 @@ What works now:
   pips, energy meter; move / jump / block (chip damage) / punch / kick /
   energy projectile; multi-touch; CPU that approaches, blocks, jumps, and
   fires specials
-- KAIRO and VEXA fight as real bundled 3D models; the other four are
-  drawn placeholder figures for now
+- All six fighters fight as real bundled 3D models (select + fight,
+  player and CPU), with Tor's locked HP/speed/power stats
 - **Import your own fighter:** render a character in Meshy AI / Krypto,
   export GLB, import it in-app and fight as your own model
 - Folded and unfolded layouts; resize live mid-fight
@@ -99,7 +100,7 @@ the complete production record; `BUILD_BRIEF.md` for what's next.
 ## Roadmap
 
 1. Fold7 on-device test + bug fixes (slab bounds, title, UI overlap)
-2. Sheets + models for BRAM, SOLA, NYX, ORIN; Meshy hero renders
+2. Meshy/Krypto hero renders from the fighter sheets
 3. GLB texture/PBR rendering (OpenGL ES)
 4. Skeletal animation
 5. Sound — original synth hits and announcer
@@ -113,13 +114,13 @@ the complete production record; `BUILD_BRIEF.md` for what's next.
 |---|---|
 | **KAIRO** — teal/black, energy-projectile striker | 3D model in game |
 | **VEXA** — silver ponytail, crimson/black, high-kick specialist | 3D model in game |
-| BRAM · SOLA · NYX · ORIN | Placeholder figures, models in production |
+| **BRAM** grappler · **SOLA** rushdown · **NYX** counter · **ORIN** kicker | 3D models in game since v1.3.0 |
 
 ![KAIRO vs VEXA — render of the actual game model files](assets/fighters/versus-model-proof.png)
 
 *Offscreen render of the bundled GLB model files themselves — that's
 exactly what the in-game models look like. Four-angle target sheets for
-KAIRO/VEXA are in `assets/fighters/`; the gap between sheet quality and
+all six fighters are in `assets/fighters/`; the gap between sheet quality and
 current low-poly models is the known next jump (Meshy renders + texture
 rendering).*
 

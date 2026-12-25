@@ -23,7 +23,9 @@ Stats LOCKED by Tor 2026-12-25 (harder archetype spread). KAIRO baseline HP 100 
   white/crimson sneakers.
 - **Colors:** crimson / black / silver.
 - **Style:** speed and spinning/high kicks (high-kick pose in model).
-- **Stats direction:** lower HP / high speed / mid power.
+- **Stats direction:** lower HP / high speed / mid power. Assigned
+  HP 90 / speed 1.25× / power 1.00× in v1.3.0 — pending Tor
+  confirmation, not locked.
 - **Assets:** sheet + GLB (3,572 tris) in game since v1.2.
 
 ## BRAM — heavy grappler
@@ -81,15 +83,19 @@ BRAM widest/heaviest, SOLA leanest with bright yellow/white, NYX hooded
 cloak triangle, ORIN white gi + green sash, KAIRO teal hood, VEXA silver
 ponytail + crimson. All six read apart by shape and color alone.
 
-## Next (Workstream B, after Tor approves sheets)
-GLB per new fighter from sheet (Meshy/Krypto image-to-3D or procedural),
-≤15k tris, feet at origin, imports and renders in-app, tri count logged.
+## Workstream B — done 2026-12-25
+Sheets approved by Tor; procedural GLBs built for all four (BRAM 4,464
+tris, SOLA 3,272, NYX 4,116, ORIN 3,528), parser-verified with the app's
+own GlbModel, proof renders from the model files. All six fighters wired
+into the app in v1.3.0 (select + fight, player and CPU) with the locked
+stats below. Meshy/Krypto hero renders from the sheets remain the
+quality jump (BUILD_BRIEF 2a).
 
 ## Roster stats (locked 2026-12-25)
 | Fighter | HP | Speed | Power |
 |---|---|---|---|
 | KAIRO | 100 | 1.00 | 1.00 |
-| VEXA | lower | high | mid (direction; numbers TBD in code) |
+| VEXA | 90 | 1.25 | 1.00 |  ← assigned in v1.3.0 from direction-only (lower HP/high speed/mid power), **pending Tor confirmation, NOT locked** |
 | BRAM | 130 | 0.70 | 1.40 |
 | SOLA | 80 | 1.40 | 0.80 |
 | NYX | 95 | 1.20 | 1.00 |

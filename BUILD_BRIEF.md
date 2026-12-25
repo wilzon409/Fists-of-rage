@@ -17,8 +17,9 @@ delivery, version bump + build log entry for anything Tor installs.
   proven first. Gradle plugin downloads stall in this environment;
   sdkmanager too — curl from dl.google.com works.
 - GLB budget: **15,000-tri cap** per model in the current Canvas renderer
-  (stride-sampled above that). Bundled models today: KAIRO 4,024 tris,
-  VEXA 3,572. Single-file GLB, feet at ground origin, centred XZ.
+  (stride-sampled above that). Bundled models today: KAIRO 4,024, VEXA
+  3,572, BRAM 4,464, SOLA 3,272, NYX 4,116, ORIN 3,528 tris.
+  Single-file GLB, feet at ground origin, centred XZ.
 - Original content only. No Capcom anything, renamed or not.
 
 ---
@@ -68,16 +69,11 @@ Tor's phone) and screenshotting select + fight. Note: until item 3,
 textures won't render in-app — model will look plainer than in Meshy;
 say so.
 
-**2b. BRAM, SOLA, NYX, ORIN to KAIRO/VEXA standard.** They currently have
-no sheets, models, or written character definitions — **get Tor's
-direction on each fighter's look/moves first** (or propose four distinct
-original concepts for his approval; do not invent silently). Then per
-fighter: four-angle production sheet (front/3-4/side/back, one image,
-matching KAIRO/VEXA sheet quality) → Tor approves sheet → model via
-Meshy/Krypto from sheet (preferred) or procedural builder
-(`tools/build_fighters.py` pattern) → GLB ≤15k tris → bundle in
-`assets/fighters/` (single canonical copy; build.sh stages into the APK — D6), wire select + fight for player and CPU, correct
-roster colours/stats in `MainActivity.java`.
+~~**2b. BRAM, SOLA, NYX, ORIN to KAIRO/VEXA standard.**~~ **Done
+2026-12-25:** sheets approved by Tor (Workstream A), procedural GLBs
+built/proof-rendered/parser-verified (Workstream B), all six wired
+select + fight with locked stats in v1.3.0. Remaining quality jump is
+2a hero renders.
 
 - **Acceptance per fighter:** sheet read and verified against Tor's
   approved concept; GLB parses with the app's own `GlbModel` on desktop
@@ -85,7 +81,7 @@ roster colours/stats in `MainActivity.java`.
   model file; emulator screenshots of select card + fight; quality gap vs
   sheet stated plainly. All six selectable as 3D models = item done.
 
-## 3. GLB texture / PBR rendering
+## 3. GLB texture / PBR rendering (Workstream C — draft spec `docs/GLES_RENDERER_SPEC.md`, not built)
 
 Current renderer: Canvas, flat-shaded `baseColorFactor` only, textures
 ignored. Goal: embedded GLB textures (baseColor, ideally normal/roughness

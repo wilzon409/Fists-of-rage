@@ -25,7 +25,7 @@ echo "== d8 =="
 echo "== stage fighter GLBs (D6: single copy in ../assets/fighters) =="
 FIGHTERS="$APP_DIR/../assets/fighters"
 mkdir -p "$OUT/assets-staged"
-for g in kairo.glb vexa.glb; do
+for g in kairo.glb vexa.glb bram.glb sola.glb nyx.glb orin.glb; do
   if [ ! -f "$FIGHTERS/$g" ]; then
     echo "ERROR: $FIGHTERS/$g missing — build from the repo tree, GLBs live in assets/fighters/ (D6 dedupe)" >&2
     exit 1

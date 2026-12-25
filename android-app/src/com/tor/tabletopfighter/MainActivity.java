@@ -48,7 +48,7 @@ import java.util.List;
 import java.util.Random;
 
 /**
- * Fists of Rage v1.2.2 — original fighters, camera area-select, solid ground slab.
+ * Fists of Rage v1.3.0 — original fighters, camera area-select, solid ground slab.
  * No third-party assets. v1.1: imported Meshy/Krypto GLB actually renders as the
  * player fighter (dependency-free parser in GlbModel.java, flat-shaded Canvas
  * renderer, no textures/bones). ARCore anchoring is still a documented next step.
@@ -68,13 +68,16 @@ public class MainActivity extends Activity implements SensorEventListener {
         }
     }
 
+    // Stats locked by Tor 2026-12-25 (harder spread; FIGHTER_DEFINITIONS.md).
+    // VEXA was direction-only (lower HP / high speed / mid power): numbers below
+    // are assigned pending Tor confirmation, NOT locked.
     static final FighterDef[] ROSTER = {
         new FighterDef("KAIRO", "Balanced", 0xFFC98A5E, 0xFF1B1B2F, 0xFF0E7C7B, 0xFF22223B, 0xFFFF8C42, 100, 1.00f, 1.00f),
-        new FighterDef("VEXA",  "Fast",     0xFFF0C8A0, 0xFFC9CCD6, 0xFF9E0B20, 0xFF14141A, 0xFFE63946,  88, 1.35f, 0.85f),
-        new FighterDef("BRAM",  "Power",    0xFF8D5A3B, 0xFF2B2118, 0xFF9D0208, 0xFF370617, 0xFFFFBA08, 122, 0.78f, 1.30f),
-        new FighterDef("SOLA",  "Balanced", 0xFF6B4226, 0xFFF4D35E, 0xFFEE964B, 0xFFFAF0CA, 0xFF0D3B66, 102, 1.05f, 0.98f),
-        new FighterDef("NYX",   "Fast",     0xFFE8DCC8, 0xFF0B132B, 0xFF1C2541, 0xFF0B132B, 0xFF4CC9F0,  86, 1.42f, 0.82f),
-        new FighterDef("ORIN",  "Power",    0xFFB07D4F, 0xFF3E2F1C, 0xFF386641, 0xFF283618, 0xFFDDA15E, 118, 0.82f, 1.24f),
+        new FighterDef("VEXA",  "Fast",     0xFFF0C8A0, 0xFFC9CCD6, 0xFF9E0B20, 0xFF14141A, 0xFFE63946,  90, 1.25f, 1.00f),
+        new FighterDef("BRAM",  "Grappler", 0xFF8D5A3B, 0xFF2B2118, 0xFF556B2F, 0xFF2F3B1E, 0xFFFFBA08, 130, 0.70f, 1.40f),
+        new FighterDef("SOLA",  "Rushdown", 0xFF8A5A33, 0xFFF2EFE6, 0xFFFFC400, 0xFF2B2D42, 0xFFFFFFFF,  80, 1.40f, 0.80f),
+        new FighterDef("NYX",   "Counter",  0xFFE8DCC8, 0xFF0B132B, 0xFF1C2541, 0xFF0B132B, 0xFF8B5CF6,  95, 1.20f, 1.00f),
+        new FighterDef("ORIN",  "Kicker",   0xFFB07D4F, 0xFF1B1B2F, 0xFFF5F5F0, 0xFF23232B, 0xFF1E9E5A, 100, 1.00f, 1.05f),
     };
 
     static final int SCR_SELECT = 0, SCR_PLACE = 1, SCR_FIGHT = 2;
@@ -90,7 +93,7 @@ public class MainActivity extends Activity implements SensorEventListener {
     float baseAz = Float.NaN, basePitch = Float.NaN;
     String importedGlbLabel = null;
     volatile GlbModel importedModel = null; // parsed GLB, renders as player fighter
-    final GlbModel[] rosterModels = new GlbModel[6]; // bundled GLBs (KAIRO, VEXA in v1.2)
+    final GlbModel[] rosterModels = new GlbModel[6]; // bundled GLBs, all six since v1.3.0
 
     GlbModel modelFor(int rosterIndex, boolean isPlayer) {
         if (isPlayer && importedModel != null) return importedModel;
@@ -98,7 +101,7 @@ public class MainActivity extends Activity implements SensorEventListener {
     }
 
     void loadBundledModels() {
-        final String[] files = {"kairo.glb", "vexa.glb"};
+        final String[] files = {"kairo.glb", "vexa.glb", "bram.glb", "sola.glb", "nyx.glb", "orin.glb"};
         new Thread(new Runnable() { public void run() {
             for (int i = 0; i < files.length; i++) {
                 try {
@@ -606,7 +609,7 @@ public class MainActivity extends Activity implements SensorEventListener {
         void drawSelect(Canvas cv, int w, int h) {
             p.setStyle(Paint.Style.FILL); p.setColor(0xB005070F);
             cv.drawRect(0, 0, w, h, p);
-            text(cv, "FISTS OF RAGE v1.2.2", w / 2f, h * 0.075f, h * 0.045f, 0xFFFFFFFF, Paint.Align.CENTER, true);
+            text(cv, "FISTS OF RAGE v1.3.0", w / 2f, h * 0.075f, h * 0.045f, 0xFFFFFFFF, Paint.Align.CENTER, true);
             text(cv, pickStage == 0 ? "Choose YOUR fighter" : "Choose the CPU fighter",
                  w / 2f, h * 0.135f, h * 0.032f, 0xFF2EE6A8, Paint.Align.CENTER, true);
             text(cv, ROSTER[p1Pick].name + "  vs  " + ROSTER[cpuPick].name,

@@ -1,5 +1,33 @@
 # Tabletop AR Fighter — Android App
 
+## v1.3.0 (2026-12-25) — all six fighters as 3D models + locked stats
+
+- APK: `fists-of-rage-v1.3.0.apk`, 394,059 B, versionCode 6 / 1.3.0,
+  package `com.tor.tabletopfighter` (installs over v1.2.2, same key),
+  CAMERA only, apksigner v2+v3 verified. All six GLBs packaged in
+  `assets/` (build.sh stages from `assets/fighters/`, D6).
+- SHA-256: `0a9edd803b8ddb802cffe4c02d5158fa9c327bde98a4b6bdc136b2125eba8209`
+- BRAM/SOLA/NYX/ORIN GLBs (Workstream B: 4,464 / 3,272 / 4,116 /
+  3,528 tris) wired through the same bundled-model path as KAIRO/VEXA:
+  select cards + fight, player and CPU. Drawn figures remain fallback
+  only if a model fails to load. Meshy/Krypto import override unchanged.
+- Locked stats applied (Tor 2026-12-25): KAIRO HP100 spd1.00 pow1.00,
+  BRAM 130/0.70/1.40, SOLA 80/1.40/0.80, NYX 95/1.20/1.00,
+  ORIN 100/1.00/1.05. VEXA 90/1.25/1.00 assigned from direction-only,
+  pending Tor confirmation (not locked).
+- Emulator (30.7.3 + API 28 TCG, 720×1280): v1.2.2 → v1.3.0
+  install-over Success; select screenshot shows all six fighters as
+  3D models with locked HP (`v1.3.0-evidence/01b-select.png`);
+  BRAM vs SOLA (CPU) placement → lock → fight screenshots
+  (`03-placement.png`, `04-fight.png` timer 99 FIGHT!,
+  `05-fight-pressure.png` timer 93, both health bars dropping,
+  fighters on-slab); genuine screenrecord
+  `v1.3.0-evidence/v1.3.0-fight.mp4` (170.9 s, 720×1280, 91 frames,
+  slow TCG capture); logcat FATAL EXCEPTION count 0.
+- Honest limits: emulator slow-motion proves function not performance;
+  not Fold7-tested; not ARCore; drift full-round gate still OPEN;
+  flat-shaded, no textures/skeletal animation/sound; CPU only.
+
 ## v1.2.2 (2026-12-25) — slab clamp + placement overlap fix
 
 - APK: `fists-of-rage-v1.2.2.apk`, 156,248 B, versionCode 5 / 1.2.2,

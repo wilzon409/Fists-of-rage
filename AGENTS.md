@@ -26,7 +26,7 @@ specials, touch controls, CPU opponent.
   Not started.
 - **Package / identity (current):** package `com.tor.tabletopfighter`
   (unchanged — preserves install-over), in-app title **"FISTS OF RAGE
-  v1.2.2"**, launcher label "Fists of Rage". Title-only rebrand (D4(a))
+  v1.3.0"**, launcher label "Fists of Rage". Title-only rebrand (D4(a))
   settled and shipped in v1.2.1 on 2026-12-25; package rename would break
   install-over and is not planned.
 
@@ -81,7 +81,8 @@ specials, touch controls, CPU opponent.
 | v1.1 | 2026-12-24 | 37,341 B, versionCode 2 | GLB import **renders** the imported model as the player; test-fighter.glb shipped alongside |
 | v1.2 | 2026-12-24 | 156,248 B, versionCode 3 | KAIRO + VEXA bundled as real 3D GLB models (select + fight, player and CPU); other four still drawn figures; Meshy import still overrides player |
 | v1.2.1 | 2026-12-25 | 156,248 B, versionCode 4 | Title-only rebrand: in-app title "FISTS OF RAGE v1.2.1", launcher "Fists of Rage", stale v1.1 label fixed; package unchanged, installs over v1.2. SHA-256 `8445591b0f0e1dbf5d5eca197fc525cf59ea78d50c7e3df54e3f45568957e999` (stored artifact). Build-verified from staged tree; not emulator-verified (title-only change) |
-| **v1.2.2 (current build; GitHub push + release pending)** | 2026-12-25 | 156,248 B, versionCode 5 | Slab bounds clamp (fighter centres 0.20–0.80 of slab, final guard after separation/knockback) + placement BACK/title overlap fix; title "FISTS OF RAGE v1.2.2"; package unchanged, installs over v1.2.1. SHA-256 `71c9b5f055bea073b6797472ea0c4e62271336a6652ce8867922b7a2599c9919`. Emulator: install-over Success, placement screenshot clear at 720px, genuine screenrecord pressure segment (timer 99→91 in screenshots, fighters on-slab at left bound); full-round footage gate NOT yet met (slow TCG emulator) — drift stays OPEN below |
+| v1.2.2 | 2026-12-25 | 156,248 B, versionCode 5 | Slab bounds clamp (fighter centres 0.20–0.80 of slab, final guard after separation/knockback) + placement BACK/title overlap fix; title "FISTS OF RAGE v1.2.2"; package unchanged, installs over v1.2.1. SHA-256 `71c9b5f055bea073b6797472ea0c4e62271336a6652ce8867922b7a2599c9919`. Emulator: install-over Success, placement screenshot clear at 720px, genuine screenrecord pressure segment (timer 99→91 in screenshots, fighters on-slab at left bound); full-round footage gate NOT yet met (slow TCG emulator) — drift stays OPEN below |
+| **v1.3.0 (current build; release pending)** | 2026-12-25 | 394,059 B, versionCode 6 | All six fighters bundled as 3D GLB models (BRAM/SOLA/NYX/ORIN wired select + fight, player and CPU; drawn figures fallback only) + Tor locked stats applied (KAIRO 100/1.00/1.00, BRAM 130/0.70/1.40, SOLA 80/1.40/0.80, NYX 95/1.20/1.00, ORIN 100/1.00/1.05; VEXA 90/1.25/1.00 assigned pending Tor confirmation, not locked); title "FISTS OF RAGE v1.3.0"; installs over v1.2.2. SHA-256 `0a9edd803b8ddb802cffe4c02d5158fa9c327bde98a4b6bdc136b2125eba8209`. Emulator evidence in `v1.3.0-evidence/`; drift full-round gate still OPEN |
 
 - All versions: minSdk 26, targetSdk 34, **CAMERA permission only** — no
   internet, no accounts, nothing leaves the phone. Debug-signed (v2+v3),
@@ -90,11 +91,13 @@ specials, touch controls, CPU opponent.
   -r` → Success), launch, and play through select → placement → locked
   arena → live fight; no crashes in logcat; genuine screenrecord footage
   captured. Full report: `docs/EMULATOR_TEST.md`.
-- **Roster:** KAIRO (teal/black, energy-projectile striker) and VEXA
-  (silver ponytail, crimson/black, high-kick specialist) have four-angle
-  production sheets + bundled low-poly GLBs (4,024 / 3,572 tris). BRAM,
-  SOLA, NYX, ORIN are drawn placeholder figures with distinct
-  HP/speed/power but **production sheets + definitions done 2026-12-25 (Workstream A, awaiting Tor approval); models not yet built**.
+- **Roster:** all six fighters have four-angle production sheets +
+  bundled low-poly GLBs (KAIRO 4,024, VEXA 3,572, BRAM 4,464, SOLA
+  3,272, NYX 4,116, ORIN 3,528 tris), wired select + fight since
+  v1.3.0. Sheets approved by Tor 2026-12-25 (Workstream A); models
+  built/proof-rendered/parser-verified (Workstream B). Locked stats in
+  `FIGHTER_DEFINITIONS.md`; VEXA numbers assigned pending Tor
+  confirmation.
 - **Quality gap (state it plainly):** sheets match the target render;
   bundled GLBs are stylized low-poly, flat-shaded base colours, no
   textures/faces/hair detail, baked poses — roughly PS1/early-PS2 level,
@@ -120,7 +123,7 @@ android-app/
 ├── (no assets/ dir — build.sh stages GLBs from ../assets/fighters/,
 │                              single canonical copy, D6 dedupe applied 2026-12-25)
 └── src/com/tor/tabletopfighter/
-    ├── MainActivity.java      1,068 lines — the whole app
+    ├── MainActivity.java      ~1,095 lines — the whole app
     └── GlbModel.java          477 lines — GLB parser + model
 ```
 
@@ -269,9 +272,10 @@ select → placement → lock → fight (timer/health visibly changing).
 ## Pipeline priorities (detail + acceptance criteria in BUILD_BRIEF.md)
 
 1. Fold7 on-device test support + full-round drift-gate footage (overlap fixed in v1.2.2; drift clamp shipped, gate open).
-2. BRAM/SOLA/NYX/ORIN sheets + models to KAIRO/VEXA standard (and
-   Meshy/Krypto hero renders of KAIRO/VEXA from their sheets).
-3. GLB texture/PBR rendering (likely OpenGL ES renderer).
+2. Meshy/Krypto hero renders from the sheets (all six sheets +
+   procedural models done 2026-12-25, wired in v1.3.0).
+3. GLB texture/PBR rendering (likely OpenGL ES renderer;
+   draft spec `docs/GLES_RENDERER_SPEC.md`, Workstream C, not built).
 4. Skeletal animation (bone mapping; baked poses become keyframe refs).
 5. Sound (original synth hits/announcer; none yet, no design doc).
 6. True ARCore world-lock (plane detection + hit test + anchor; keep
