@@ -48,7 +48,7 @@ import java.util.List;
 import java.util.Random;
 
 /**
- * Fists of Rage v1.2.1 — original fighters, camera area-select, solid ground slab.
+ * Fists of Rage v1.2.2 — original fighters, camera area-select, solid ground slab.
  * No third-party assets. v1.1: imported Meshy/Krypto GLB actually renders as the
  * player fighter (dependency-free parser in GlbModel.java, flat-shaded Canvas
  * renderer, no textures/bones). ARCore anchoring is still a documented next step.
@@ -377,6 +377,13 @@ public class MainActivity extends Activity implements SensorEventListener {
             return clamp(slabH * 0.95f, h * 0.16f, h * 0.46f);
         }
 
+        // Fighter centres stay this far inside the slab ends. The old
+        // 0.06..0.94 clamp let the drawn body (half-width + attack lunge)
+        // hang past the slab edge under CPU pressure (v1.2 emulator bug).
+        static final float SLAB_T_MIN = 0.20f, SLAB_T_MAX = 0.80f;
+        float clampSlabT(float t) { return clamp(t, SLAB_T_MIN, SLAB_T_MAX); }
+        void enforceSlabBounds() { a.t = clampSlabT(a.t); b.t = clampSlabT(b.t); }
+
         // ---------- update ----------
         void update(float dt) {
             if (screen != SCR_FIGHT) return;
@@ -402,9 +409,10 @@ public class MainActivity extends Activity implements SensorEventListener {
             float gap = b.t - a.t;
             if (Math.abs(gap) < 0.085f && a.jumpY == 0 && b.jumpY == 0) {
                 float push = (0.085f - Math.abs(gap)) / 2f * Math.signum(gap == 0 ? 1 : gap);
-                a.t = clamp(a.t - push, 0.06f, 0.94f);
-                b.t = clamp(b.t + push, 0.06f, 0.94f);
+                a.t = clampSlabT(a.t - push);
+                b.t = clampSlabT(b.t + push);
             }
+            enforceSlabBounds(); // final guard: knockback/separation can't push off-slab
             a.facing = b.t >= a.t ? 1 : -1;
             b.facing = -a.facing;
             // projectile
@@ -439,8 +447,8 @@ public class MainActivity extends Activity implements SensorEventListener {
             if (a.blocking) { a.state = 3; return; }
             if (a.state == 3) a.state = 0;
             float sp = 0.30f * a.def.speed;
-            if (held[0]) a.t = clamp(a.t - sp * dt, 0.06f, 0.94f);
-            if (held[1]) a.t = clamp(a.t + sp * dt, 0.06f, 0.94f);
+            if (held[0]) a.t = clampSlabT(a.t - sp * dt);
+            if (held[1]) a.t = clampSlabT(a.t + sp * dt);
             if (held[2] && a.jumpY == 0) { a.jumpV = 1.55f; held[2] = false; }
             if (held[4]) { attack(a, b, 1); held[4] = false; }
             else if (held[5]) { attack(a, b, 2); held[5] = false; }
@@ -467,7 +475,7 @@ public class MainActivity extends Activity implements SensorEventListener {
             float sp = 0.30f * b.def.speed;
             int toward = a.t > b.t ? 1 : -1;
             switch (b.aiMove) {
-                case 1: b.t = clamp(b.t + toward * sp * dt, 0.06f, 0.94f); break;
+                case 1: b.t = clampSlabT(b.t + toward * sp * dt); break;
                 case 2: attack(b, a, 1); b.aiMove = 0; break;
                 case 3: attack(b, a, 2); b.aiMove = 0; break;
                 case 5: special(b, 1); b.aiMove = 0; break;
@@ -505,7 +513,7 @@ public class MainActivity extends Activity implements SensorEventListener {
             def.meter = clamp(def.meter + dealt * 0.6f, 0, 100);
             if (!blocked) {
                 def.state = 4; def.stateT = 0;
-                def.t = clamp(def.t + atk.facing * (projectile ? 0.05f : 0.028f), 0.06f, 0.94f);
+                def.t = clampSlabT(def.t + atk.facing * (projectile ? 0.05f : 0.028f));
             }
             if (def.hp <= 0) {
                 def.hp = 0; def.state = 5; def.stateT = 0;
@@ -585,6 +593,12 @@ public class MainActivity extends Activity implements SensorEventListener {
         RectF mainBtnRect(int w, int h) {
             return new RectF(w * 0.24f, h * 0.845f, w * 0.76f, h * 0.945f);
         }
+        RectF backBtnRect(int w, int h) {
+            // Wide enough for the label at narrow/folded widths; placement
+            // title is centred in the space right of this button (no overlap).
+            float bw = Math.max(w * 0.17f, h * 0.11f);
+            return new RectF(w * 0.03f, h * 0.03f, w * 0.03f + bw, h * 0.09f);
+        }
         RectF glbBtnRect(int w, int h) {
             return new RectF(w * 0.24f, h * 0.775f, w * 0.76f, h * 0.835f);
         }
@@ -592,7 +606,7 @@ public class MainActivity extends Activity implements SensorEventListener {
         void drawSelect(Canvas cv, int w, int h) {
             p.setStyle(Paint.Style.FILL); p.setColor(0xB005070F);
             cv.drawRect(0, 0, w, h, p);
-            text(cv, "FISTS OF RAGE v1.2.1", w / 2f, h * 0.075f, h * 0.045f, 0xFFFFFFFF, Paint.Align.CENTER, true);
+            text(cv, "FISTS OF RAGE v1.2.2", w / 2f, h * 0.075f, h * 0.045f, 0xFFFFFFFF, Paint.Align.CENTER, true);
             text(cv, pickStage == 0 ? "Choose YOUR fighter" : "Choose the CPU fighter",
                  w / 2f, h * 0.135f, h * 0.032f, 0xFF2EE6A8, Paint.Align.CENTER, true);
             text(cv, ROSTER[p1Pick].name + "  vs  " + ROSTER[cpuPick].name,
@@ -684,22 +698,32 @@ public class MainActivity extends Activity implements SensorEventListener {
             cv.drawRect(0, 0, w, h, p);
             PointF[] s = slabPx(w, h);
             drawSlab(cv, s, true);
-            text(cv, "SELECT THE FIGHT AREA", w / 2f, h * 0.07f, h * 0.04f, 0xFFFFFFFF, Paint.Align.CENTER, true);
-            String msg = cameraLive
-                ? "Tap 4 corners on your table: A back-left, B back-right, C front-right, D front-left"
-                : (cameraDenied ? "Camera unavailable — place the arena on screen instead"
-                                : "Starting camera…");
-            text(cv, msg, w / 2f, h * 0.115f, h * 0.022f, 0xFFE8F2FF, Paint.Align.CENTER, false);
+            RectF back = backBtnRect(w, h);
+            // Title centred right of BACK and sized to width: no overlap
+            // at 720px or folded cover-screen widths (v1.2 UI bug).
+            float titleCx = (back.right + w) / 2f;
+            float titleSize = Math.min(h * 0.04f, w * 0.052f);
+            text(cv, "SELECT THE FIGHT AREA", titleCx, h * 0.07f, titleSize, 0xFFFFFFFF, Paint.Align.CENTER, true);
+            float msgSize = Math.min(h * 0.022f, w * 0.034f);
+            if (cameraLive) {
+                text(cv, "Tap 4 corners on your table:", w / 2f, h * 0.112f, msgSize, 0xFFE8F2FF, Paint.Align.CENTER, false);
+                text(cv, "A back-left · B back-right · C front-right · D front-left",
+                     w / 2f, h * 0.142f, msgSize, 0xFFE8F2FF, Paint.Align.CENTER, false);
+            } else {
+                text(cv, cameraDenied ? "Camera unavailable — place the arena on screen instead"
+                                      : "Starting camera…",
+                     w / 2f, h * 0.127f, msgSize, 0xFFE8F2FF, Paint.Align.CENTER, false);
+            }
             text(cv, "Corners set: " + cornersSet + " / 4   (or just lock the default arena)",
-                 w / 2f, h * 0.15f, h * 0.022f, 0xFF2EE6A8, Paint.Align.CENTER, false);
+                 w / 2f, h * 0.175f, msgSize, 0xFF2EE6A8, Paint.Align.CENTER, false);
             RectF m = mainBtnRect(w, h);
             p.setStyle(Paint.Style.FILL); p.setColor(0xFF0E7C7B);
             cv.drawRoundRect(m, 20, 20, p);
             text(cv, "🔒 LOCK ARENA & FIGHT", m.centerX(), m.centerY() + h * 0.016f,
                  h * 0.034f, 0xFFFFFFFF, Paint.Align.CENTER, true);
-            RectF back = new RectF(w * 0.03f, h * 0.03f, w * 0.17f, h * 0.09f);
-            p.setColor(0xCC121A30); cv.drawRoundRect(back, 14, 14, p);
-            text(cv, "← BACK", back.centerX(), back.centerY() + h * 0.011f, h * 0.024f,
+            p.setStyle(Paint.Style.FILL); p.setColor(0xCC121A30); cv.drawRoundRect(back, 14, 14, p);
+            text(cv, "← BACK", back.centerX(), back.centerY() + h * 0.011f,
+                 Math.min(h * 0.024f, back.width() * 0.22f),
                  0xFFFFFFFF, Paint.Align.CENTER, true);
         }
 
@@ -1048,7 +1072,7 @@ public class MainActivity extends Activity implements SensorEventListener {
                     }
                 }
             } else if (screen == SCR_PLACE) {
-                RectF back = new RectF(w * 0.03f, h * 0.03f, w * 0.17f, h * 0.09f);
+                RectF back = backBtnRect(w, h);
                 if (back.contains(x, y)) { screen = SCR_SELECT; pickStage = 1; return true; }
                 if (mainBtnRect(w, h).contains(x, y)) {
                     locked = true;

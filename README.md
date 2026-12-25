@@ -14,13 +14,13 @@ original.
 *Screenshots from the actual app running in an Android emulator
 (v1.2). Recorded gameplay footage (genuine screenrecord of the running
 game, slow-motion emulator capture — proves function, not performance)
-ships with the v1.2/v1.2.1 release assets.*
+ships with the release assets.*
 
 ## Status — straight talk
 
-Current build: **v1.2.1** (2026-12-25, versionCode 4 — title-only
-"FISTS OF RAGE" rebrand over v1.2; package unchanged). Emulator-verified
-(v1.2): installs,
+Current build: **v1.2.2** (2026-12-25, versionCode 5 — slab bounds
+clamp + placement overlap fix over v1.2.1; package unchanged).
+Emulator-verified: installs,
 launches, plays select → placement → locked arena → live fight, no
 crashes. **Not yet tested on a real Fold7** — that install is the first
 real-hardware test.

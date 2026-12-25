@@ -1,5 +1,36 @@
 # Tabletop AR Fighter — Android App
 
+## v1.2.2 (2026-12-25) — slab clamp + placement overlap fix
+
+- APK: `fists-of-rage-v1.2.2.apk`, 156,248 B, versionCode 5 / 1.2.2,
+  package `com.tor.tabletopfighter` (installs over v1.2.1, same key),
+  CAMERA only, apksigner v2+v3 verified.
+- SHA-256: `71c9b5f055bea073b6797472ea0c4e62271336a6652ce8867922b7a2599c9919`
+- Slab-edge drift: fighter centres clamped to 0.20–0.80 of the slab
+  (was 0.06–0.94, which let the drawn body hang past the edge) in
+  movement, CPU, separation and knockback, plus a final
+  `enforceSlabBounds()` guard each update.
+- Placement UI: BACK button shared rect, title centred in the space
+  right of it and width-sized, instructions on two fitted lines.
+- Emulator (30.7.3 + API 28 TCG): v1.2.1 → v1.2.2 install-over Success;
+  720px placement screenshot shows BACK clear of title
+  (`v1.2.2-evidence/02-placement-720.png`, also 480px layout);
+  genuine screenrecord `v1.2.2-evidence/v1.2.2-fight.mp4`
+  (172.7 s, 480×852, 131 frames) of lock → fight under hold-left CPU
+  pressure, screenshots timer 99→91 with both fighters on-slab at the
+  left bound; logcat no FATAL EXCEPTION, app alive.
+- Honest limit: that footage is a pressure segment, not a full round
+  (TCG emulator runs the game far slower than real time), so the
+  AGENTS.md full-round drift gate remains OPEN. Not ARCore, not
+  Fold7-tested.
+
+## v1.2.1 (2026-12-25) — title-only rebrand
+
+In-app title "FISTS OF RAGE v1.2.1", launcher "Fists of Rage", stale
+v1.1 label fixed; package unchanged. 156,248 B, versionCode 4,
+SHA-256 `8445591b0f0e1dbf5d5eca197fc525cf59ea78d50c7e3df54e3f45568957e999`.
+Build-verified; not emulator-verified (title-only change).
+
 ## v1.2 (2026-12-24) — bundled KAIRO/VEXA 3D models
 
 KAIRO and VEXA now render as real bundled GLB models (procedural, flat-shaded,

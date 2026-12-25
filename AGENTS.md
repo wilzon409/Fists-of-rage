@@ -26,7 +26,7 @@ specials, touch controls, CPU opponent.
   Not started.
 - **Package / identity (current):** package `com.tor.tabletopfighter`
   (unchanged — preserves install-over), in-app title **"FISTS OF RAGE
-  v1.2.1"**, launcher label "Fists of Rage". Title-only rebrand (D4(a))
+  v1.2.2"**, launcher label "Fists of Rage". Title-only rebrand (D4(a))
   settled and shipped in v1.2.1 on 2026-12-25; package rename would break
   install-over and is not planned.
 
@@ -80,7 +80,8 @@ specials, touch controls, CPU opponent.
 | v1.0 | 2026-12-22 | 29,149 B, versionCode 1 | First APK: select, four-corner placement, slab, best-of-3 fight, CPU, drawn placeholder fighters, GLB import stub (verify only) |
 | v1.1 | 2026-12-24 | 37,341 B, versionCode 2 | GLB import **renders** the imported model as the player; test-fighter.glb shipped alongside |
 | v1.2 | 2026-12-24 | 156,248 B, versionCode 3 | KAIRO + VEXA bundled as real 3D GLB models (select + fight, player and CPU); other four still drawn figures; Meshy import still overrides player |
-| **v1.2.1 (current)** | 2026-12-25 | 156,248 B, versionCode 4 | Title-only rebrand: in-app title "FISTS OF RAGE v1.2.1", launcher "Fists of Rage", stale v1.1 label fixed; package unchanged, installs over v1.2. SHA-256 `8445591b0f0e1dbf5d5eca197fc525cf59ea78d50c7e3df54e3f45568957e999` (stored artifact). Build-verified from staged tree; not emulator-verified (title-only change) |
+| v1.2.1 | 2026-12-25 | 156,248 B, versionCode 4 | Title-only rebrand: in-app title "FISTS OF RAGE v1.2.1", launcher "Fists of Rage", stale v1.1 label fixed; package unchanged, installs over v1.2. SHA-256 `8445591b0f0e1dbf5d5eca197fc525cf59ea78d50c7e3df54e3f45568957e999` (stored artifact). Build-verified from staged tree; not emulator-verified (title-only change) |
+| **v1.2.2 (current build; GitHub push + release pending)** | 2026-12-25 | 156,248 B, versionCode 5 | Slab bounds clamp (fighter centres 0.20–0.80 of slab, final guard after separation/knockback) + placement BACK/title overlap fix; title "FISTS OF RAGE v1.2.2"; package unchanged, installs over v1.2.1. SHA-256 `71c9b5f055bea073b6797472ea0c4e62271336a6652ce8867922b7a2599c9919`. Emulator: install-over Success, placement screenshot clear at 720px, genuine screenrecord pressure segment (timer 99→91 in screenshots, fighters on-slab at left bound); full-round footage gate NOT yet met (slow TCG emulator) — drift stays OPEN below |
 
 - All versions: minSdk 26, targetSdk 34, **CAMERA permission only** — no
   internet, no accounts, nothing leaves the phone. Debug-signed (v2+v3),
@@ -93,8 +94,7 @@ specials, touch controls, CPU opponent.
   (silver ponytail, crimson/black, high-kick specialist) have four-angle
   production sheets + bundled low-poly GLBs (4,024 / 3,572 tris). BRAM,
   SOLA, NYX, ORIN are drawn placeholder figures with distinct
-  HP/speed/power but **no sheets, models, or written character
-  definitions yet**.
+  HP/speed/power but **production sheets + definitions done 2026-12-25 (Workstream A, awaiting Tor approval); models not yet built**.
 - **Quality gap (state it plainly):** sheets match the target render;
   bundled GLBs are stylized low-poly, flat-shaded base colours, no
   textures/faces/hair detail, baked poses — roughly PS1/early-PS2 level,
@@ -247,17 +247,28 @@ select → placement → lock → fight (timer/health visibly changing).
 
 ## Known bugs (found 2026-12-24/25 emulator test)
 
-1. **Slab-edge drift:** fighters drifted to the left slab edge, partly
-   off-arena, during the recorded fight. Bounds/clamp check needed;
-   confirm on-device whether it's movement or bounds.
-2. ~~**Stale title**~~ — fixed in v1.2.1 (2026-12-25): title now reads
-   "FISTS OF RAGE v1.2.1".
-3. **UI overlap:** placement-screen BACK button overlaps the title at
-   720px width.
+1. **Slab-edge drift — OPEN.** Not fixed in v1.2.1. Fighters drifted to
+   the left slab edge, partly off-arena, during the recorded fight.
+   Bounds/clamp check needed; confirm on-device whether it's movement or
+   bounds. **Do not mark fixed until v1.2.2 footage shows both fighters
+   staying inside the slab for a full round under CPU pressure.**
+   v1.2.2 clamp shipped (centres 0.20–0.80 + final guard) with pressure
+   evidence `v1.2.2-evidence/v1.2.2-fight.mp4` +
+   `04-left-edge.png`/`05-pressure-1.png` (timer 99→91, on-slab), but
+   that is not a full round, so this stays OPEN per the gate.
+2. ~~**Stale title:** in-app title still reads "TABLETOP AR FIGHTER v1.1"
+   in the v1.2 build.~~ **Fixed** in v1.2.1 — title reads "FISTS OF RAGE
+   v1.2.1" (and v1.2.2).
+3. ~~**UI overlap:** placement-screen BACK button overlaps the title at
+   720px width.~~ **Fixed** in v1.2.2 — title centred right of BACK and
+   width-sized; gate met by 720px placement screenshot
+   `v1.2.2-evidence/02-placement-720.png` (button clear of title,
+   instructions fit). Also verified at 480px folded-width layout
+   (`02-placement-480.png`).
 
 ## Pipeline priorities (detail + acceptance criteria in BUILD_BRIEF.md)
 
-1. Fold7 on-device test support + remaining bug fixes (slab-edge drift, UI overlap; stale title fixed in v1.2.1).
+1. Fold7 on-device test support + full-round drift-gate footage (overlap fixed in v1.2.2; drift clamp shipped, gate open).
 2. BRAM/SOLA/NYX/ORIN sheets + models to KAIRO/VEXA standard (and
    Meshy/Krypto hero renders of KAIRO/VEXA from their sheets).
 3. GLB texture/PBR rendering (likely OpenGL ES renderer).

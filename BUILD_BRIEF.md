@@ -31,21 +31,19 @@ first real test. Make that test succeed and fix the three known bugs.
 **Fixes (files: `android-app/src/com/tor/tabletopfighter/MainActivity.java`,
 `AndroidManifest.xml`):**
 
-1. **Slab-edge drift** — fighters drifted to the left slab edge, partly
-   off-arena, in the recorded emulator fight. Find the cause (movement
-   integration vs missing bounds clamp), clamp fighter positions to the
-   slab quad with margin, verify CPU pressure against the edge doesn't
-   push either fighter off.
+1. **Slab-edge drift** — clamp shipped in v1.2.2 (centres 0.20–0.80 +
+   final guard; pressure screenshots/footage on-slab, timer 99→91).
+   Still OPEN per AGENTS.md gate: needs full-round footage under CPU
+   pressure (slow TCG emulator only captured a segment).
 2. ~~**Stale title**~~ — **done in v1.2.1 (2026-12-25):** title reads
    "FISTS OF RAGE v1.2.1" (title-only rebrand D4(a); package unchanged).
-3. **UI overlap** — placement-screen BACK button overlaps the title at
-   720px width. Fix layout at narrow widths; check folded cover-screen
-   width too.
+3. ~~**UI overlap**~~ — **done in v1.2.2:** BACK clear of title in
+   720px placement screenshot; also checked at 480px width.
 
 **Test support:**
 
-- v1.2.1 (versionCode 4) already shipped the title fix; remaining fixes
-  ship as v1.2.2/v1.3 (versionCode 5): installs over v1.2.1, same key.
+- v1.2.2 (versionCode 5) shipped the clamp + overlap fix; installs
+  over v1.2.1, same key. Full-round drift footage still owed.
 - Include plain install steps for Tor: download APK → allow
   install-from-app once if asked → install → allow camera → pick fighters
   → point at table → tap A-B-C-D → LOCK ARENA & FIGHT.
