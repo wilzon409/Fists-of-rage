@@ -145,7 +145,9 @@ See `docs/VISUAL_BIBLE.md` (how each character/scene should look,
 target vs actual), `docs/CLAUDE_CODE_HANDOFF.md` (production pipeline
 and tool setup), `docs/WEBXR_TEST_SCRIPT.md` (Fold7/Quest test steps),
 `docs/VIDEO_GENERATION_SPEC.md` (generator prompts + acceptance),
-`docs/CLAUDE_CODE_STACK_SETUP.md` (Claude Code/stack setup), and
+`docs/CLAUDE_CODE_STACK_SETUP.md` (Claude Code/stack setup),
+`docs/RENDER_PIPELINE_REFERENCE.md` (exact render pipeline:
+sheet → model → rig → materials → effects → Babylon/WebXR), and
 `docs/target-refs/` — polished target renders showing the quality
 standard. **Target renders are not screenshots**; current models are
 low-poly below that standard, and WebXR is not yet device-verified.

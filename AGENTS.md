@@ -327,6 +327,9 @@ explicit go** (v1.4.0 card declined — do not push on this section alone).
   `docs/VIDEO_GENERATION_SPEC.md` (target-render/video generator
   prompts, flaws, acceptance checklist), `docs/CLAUDE_CODE_STACK_SETUP.md`
   (Claude Code + full stack install order P0-P5),
+  `docs/RENDER_PIPELINE_REFERENCE.md` (exact sheet→Meshy/TRELLIS→
+  Blender rig/GLB spec→Material Maker→Effekseer→Babylon values→
+  WebXR/Android/Quest render pipeline + acceptance checklist),
   `docs/VERIFICATION.md`, `docs/target-refs/` (4 target renders +
   README — **target art, never screenshots/gameplay**).
 - **Tests (independent verification PASS):** combat **151/151**
