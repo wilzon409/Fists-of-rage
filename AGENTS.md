@@ -330,6 +330,9 @@ explicit go** (v1.4.0 card declined — do not push on this section alone).
   `docs/RENDER_PIPELINE_REFERENCE.md` (exact sheet→Meshy/TRELLIS→
   Blender rig/GLB spec→Material Maker→Effekseer→Babylon values→
   WebXR/Android/Quest render pipeline + acceptance checklist),
+  `docs/EMULATED_RENDER_SPECS.md` (actual emulated v1.5.0 specs/setup
+  vs honest real-time estimate vs target tier, gap table, comparison
+  video segment labels — actual footage vs generated stills),
   `docs/VERIFICATION.md`, `docs/target-refs/` (4 target renders +
   README — **target art, never screenshots/gameplay**).
 - **Tests (independent verification PASS):** combat **151/151**

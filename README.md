@@ -147,7 +147,9 @@ and tool setup), `docs/WEBXR_TEST_SCRIPT.md` (Fold7/Quest test steps),
 `docs/VIDEO_GENERATION_SPEC.md` (generator prompts + acceptance),
 `docs/CLAUDE_CODE_STACK_SETUP.md` (Claude Code/stack setup),
 `docs/RENDER_PIPELINE_REFERENCE.md` (exact render pipeline:
-sheet → model → rig → materials → effects → Babylon/WebXR), and
+sheet → model → rig → materials → effects → Babylon/WebXR),
+`docs/EMULATED_RENDER_SPECS.md` (actual emulated v1.5.0 vs honest
+real-time estimate vs target — specs, setup, gap table), and
 `docs/target-refs/` — polished target renders showing the quality
 standard. **Target renders are not screenshots**; current models are
 low-poly below that standard, and WebXR is not yet device-verified.
