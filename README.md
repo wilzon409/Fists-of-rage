@@ -18,9 +18,11 @@ ships with the release assets.*
 
 ## Status — straight talk
 
-Current build: **v1.3.0** (2026-12-25, versionCode 6 — all six
-fighters as bundled 3D models + locked roster stats; package
-unchanged, installs over v1.2.2).
+Current build: **v1.5.0** (2026-12-26, versionCode 8 — character upgrade
+v2: sculpt layer on all six models, faces/muscle/layered clothing/hair
+strands/fingers, 9,044–13,632 tris under the 15k cap, two-light Canvas
+renderer with rim + contact shadow; package unchanged, installs over
+v1.4.0). Still procedural low-poly below the production sheets.
 Emulator-verified: installs,
 launches, plays select → placement → locked arena → live fight, no
 crashes. **Not yet tested on a real Fold7** — that install is the first
@@ -129,3 +131,21 @@ rendering).*
 *Fists of Rage is an original work. All fighters, art, and code are
 original — no assets from any commercial game. Built for Tor's Galaxy
 Z Fold7; Quest 3 lane to follow.*
+
+## Babylon.js web game + AR/XR (2026-12-26)
+
+A Babylon.js web build now exists alongside the Android app: all six
+fighters, arena world, best-of-3, CPU AI, per-fighter specials, combo
+counter, procedural PBR materials, tracer/burst/shockwave effects,
+power-scaled knockback physics, announcer voices, touch + keyboard,
+and a WebXR tabletop AR/VR mode. Combat tests 151/151, WebXR logic
+tests 61/61, independently verified.
+
+See `docs/VISUAL_BIBLE.md` (how each character/scene should look,
+target vs actual), `docs/CLAUDE_CODE_HANDOFF.md` (production pipeline
+and tool setup), `docs/WEBXR_TEST_SCRIPT.md` (Fold7/Quest test steps),
+`docs/VIDEO_GENERATION_SPEC.md` (generator prompts + acceptance),
+`docs/CLAUDE_CODE_STACK_SETUP.md` (Claude Code/stack setup), and
+`docs/target-refs/` — polished target renders showing the quality
+standard. **Target renders are not screenshots**; current models are
+low-poly below that standard, and WebXR is not yet device-verified.

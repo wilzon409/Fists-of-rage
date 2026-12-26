@@ -73,7 +73,7 @@ specials, touch controls, CPU opponent.
 8. **Silence is not acceptance.** If Tor doesn't reply to a delivery, do
    not re-send it, do not record it as approved, do not chase a verdict.
 
-## Current state (2026-12-25, verified against disk)
+## Current state (2026-12-26, verified against disk)
 
 | Version | Date | Size | What |
 |---|---|---|---|
@@ -82,7 +82,9 @@ specials, touch controls, CPU opponent.
 | v1.2 | 2026-12-24 | 156,248 B, versionCode 3 | KAIRO + VEXA bundled as real 3D GLB models (select + fight, player and CPU); other four still drawn figures; Meshy import still overrides player |
 | v1.2.1 | 2026-12-25 | 156,248 B, versionCode 4 | Title-only rebrand: in-app title "FISTS OF RAGE v1.2.1", launcher "Fists of Rage", stale v1.1 label fixed; package unchanged, installs over v1.2. SHA-256 `8445591b0f0e1dbf5d5eca197fc525cf59ea78d50c7e3df54e3f45568957e999` (stored artifact). Build-verified from staged tree; not emulator-verified (title-only change) |
 | v1.2.2 | 2026-12-25 | 156,248 B, versionCode 5 | Slab bounds clamp (fighter centres 0.20–0.80 of slab, final guard after separation/knockback) + placement BACK/title overlap fix; title "FISTS OF RAGE v1.2.2"; package unchanged, installs over v1.2.1. SHA-256 `71c9b5f055bea073b6797472ea0c4e62271336a6652ce8867922b7a2599c9919`. Emulator: install-over Success, placement screenshot clear at 720px, genuine screenrecord pressure segment (timer 99→91 in screenshots, fighters on-slab at left bound); full-round footage gate NOT yet met (slow TCG emulator) — drift stays OPEN below |
-| **v1.3.0 (current build; release pending)** | 2026-12-25 | 394,059 B, versionCode 6 | All six fighters bundled as 3D GLB models (BRAM/SOLA/NYX/ORIN wired select + fight, player and CPU; drawn figures fallback only) + Tor locked stats applied (KAIRO 100/1.00/1.00, BRAM 130/0.70/1.40, SOLA 80/1.40/0.80, NYX 95/1.20/1.00, ORIN 100/1.00/1.05; VEXA 90/1.25/1.00 assigned pending Tor confirmation, not locked); title "FISTS OF RAGE v1.3.0"; installs over v1.2.2. SHA-256 `0a9edd803b8ddb802cffe4c02d5158fa9c327bde98a4b6bdc136b2125eba8209`. Emulator evidence in `v1.3.0-evidence/`; drift full-round gate still OPEN |
+| v1.3.0 | 2026-12-25 | 394,059 B, versionCode 6 | All six fighters bundled as 3D GLB models (BRAM/SOLA/NYX/ORIN wired select + fight, player and CPU; drawn figures fallback only) + Tor locked stats applied (KAIRO 100/1.00/1.00, BRAM 130/0.70/1.40, SOLA 80/1.40/0.80, NYX 95/1.20/1.00, ORIN 100/1.00/1.05; VEXA 90/1.25/1.00 assigned pending Tor confirmation, not locked); title "FISTS OF RAGE v1.3.0"; installs over v1.2.2. SHA-256 `0a9edd803b8ddb802cffe4c02d5158fa9c327bde98a4b6bdc136b2125eba8209`. Emulator evidence in `v1.3.0-evidence/`; drift full-round gate still OPEN |
+| v1.4.0 | 2026-12-26 | 652,107 B, versionCode 7 | Character polish production pass: all six GLBs rebuilt with definition-accurate detail parts + smoother tessellation (KAIRO 7,036 / VEXA 7,120 / BRAM 8,316 / SOLA 4,824 / NYX 7,200 / ORIN 8,316 tris, under 15k cap), proof-rendered lineup + turnarounds from GLB files, parser-verified; Canvas renderer backface culling + menu loop-rate fix (first polish cut ANR'd the TCG emulator on select — fixed and re-verified); stats unchanged (VEXA still assigned, not locked); title "FISTS OF RAGE v1.4.0"; installs over v1.3.0. SHA-256 `00f8222f696e180182fcdc6fe009bf23ff9304fbad04e95f46ab2b14ed09821d`. Emulator evidence in `v1.4.0-evidence/`; drift full-round gate still OPEN |
+| **v1.5.0 (current build; release pending)** | 2026-12-26 | 1,000,267 B, versionCode 8 | Character upgrade v2 (`tools/upgrade_fighters_v2.py`): sculpt layer over v1.4.0 — higher tessellation, muscle masses, layered clothing shells with shade-variant colors, hair strands, full faces (brows/nose/mouth/ears/jaw; NYX masked brow band + cloak folds), fingers, shoe detail; KAIRO 12,764 / VEXA 12,504 / BRAM 13,632 / SOLA 9,044 / NYX 10,280 / ORIN 12,948 tris, under 15k cap, parser-verified sampled=false, lineup + turnarounds re-rendered from GLBs; Canvas renderer two-light rig (key+fill+rim) + contact shadow; stats unchanged (VEXA still assigned, not locked); SFX NOT wired (Tor: tweak first); title "FISTS OF RAGE v1.5.0"; installs over v1.4.0. SHA-256 `21ff449fb35a6fdab21784c35c2a421d738de7a6fa243c7d7dae542bb1ece406`. Emulator evidence in `v1.5.0-evidence/`; drift full-round gate still OPEN; GitHub push pending Tor explicit go (v1.4.0 card declined) |
 
 - All versions: minSdk 26, targetSdk 34, **CAMERA permission only** — no
   internet, no accounts, nothing leaves the phone. Debug-signed (v2+v3),
@@ -92,8 +94,8 @@ specials, touch controls, CPU opponent.
   arena → live fight; no crashes in logcat; genuine screenrecord footage
   captured. Full report: `docs/EMULATOR_TEST.md`.
 - **Roster:** all six fighters have four-angle production sheets +
-  bundled low-poly GLBs (KAIRO 4,024, VEXA 3,572, BRAM 4,464, SOLA
-  3,272, NYX 4,116, ORIN 3,528 tris), wired select + fight since
+  bundled low-poly GLBs, polished v1.4.0 (KAIRO 7,036, VEXA 7,120,
+  BRAM 8,316, SOLA 4,824, NYX 7,200, ORIN 8,316 tris), wired select + fight since
   v1.3.0. Sheets approved by Tor 2026-12-25 (Workstream A); models
   built/proof-rendered/parser-verified (Workstream B). Locked stats in
   `FIGHTER_DEFINITIONS.md`; VEXA numbers assigned pending Tor
@@ -303,3 +305,41 @@ pushed via connector; binary assets (GLB/webp/png) pending Tor web upload
 - Don't regenerate the debug keystore casually (breaks install-over).
 - Don't treat Tor's silence as acceptance, and don't re-send deliveries.
 - Don't default any of this work to the S23 or to a PC workflow.
+
+## Babylon.js web game + WebXR (2026-12-26)
+
+Tor ordered a Babylon.js web build with Material Maker-style materials,
+Effekseer-style effects, Jolt-style physics, voices/combos, then a
+visual bible, collision testing, AR/XR build, and Claude Code setup.
+State written into this repo 2026-12-26; **GitHub push pending Tor's
+explicit go** (v1.4.0 card declined — do not push on this section alone).
+
+- **Game:** Babylon.js 9.40.0 vendored (zero CDN), all six v2 GLBs,
+  select/arena/best-of-3/CPU AI/specials/combos/touch+keyboard.
+  Source currently in workspace `fists-of-rage/babylon/`
+  (zip `fists-of-rage-babylon.zip` 6,182,027 B, 71 files); run via
+  `python3 -m http.server` (HTTP required for GLB fetch).
+- **Docs in repo:** `docs/VISUAL_BIBLE.md` (771 lines — per-fighter
+  look/moves/effects, arena, TARGET vs ACTUAL, 12 discrepancies),
+  `docs/CLAUDE_CODE_HANDOFF.md` (795 lines — 20 repos mapped,
+  10-step pipeline, afternoon polish, 5 AR/XR gates),
+  `docs/WEBXR_TEST_SCRIPT.md` (Fold7 Chrome + Quest 3 steps),
+  `docs/VIDEO_GENERATION_SPEC.md` (target-render/video generator
+  prompts, flaws, acceptance checklist), `docs/CLAUDE_CODE_STACK_SETUP.md`
+  (Claude Code + full stack install order P0-P5),
+  `docs/VERIFICATION.md`, `docs/target-refs/` (4 target renders +
+  README — **target art, never screenshots/gameplay**).
+- **Tests (independent verification PASS):** combat **151/151**
+  (7 bugs fixed incl. power-scaled knockback), WebXR logic **61/61**
+  (mock navigator.xr only), logic 25/25, combo 9/9, physics 9/9,
+  modules 4/4, syntax 17/17, zero CDN, GLBs byte-identical.
+- **WebXR:** `modules/webxr.js` immersive-ar → immersive-vr →
+  fallback; tabletop 1.2 m slab, hit-test tap-to-place, Quest
+  controllers. **Not device-verified** — Tor's Fold7/Quest run per
+  test script is the proof. No in-XR HUD yet.
+- **Honest limits:** WebGL rendering never seen from the build VM
+  (no GL driver); native Material Maker/Effekseer/Jolt/Blender/
+  TRELLIS/ComfyUI did NOT run — web equivalents built, native
+  swap-in documented; procedural whole-body animation, no skeleton;
+  SFX/announcer placeholders (Tor: tweak sounds first); VEXA stats
+  assigned, not locked.

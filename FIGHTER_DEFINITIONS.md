@@ -14,7 +14,7 @@ Stats LOCKED by Tor 2026-12-25 (harder archetype spread). KAIRO baseline HP 100 
 - **Colors:** teal / black.
 - **Style:** balanced; energy-projectile special (blue orb stance in model).
 - **Stats direction:** mid HP / mid speed / mid power.
-- **Assets:** sheet + GLB (4,024 tris) in game since v1.2.
+- **Assets:** sheet + GLB in game since v1.2; polished v1.4.0 (7,036 tris).
 
 ## VEXA — fast kick specialist
 - **Look:** woman, very long silver high ponytail, athletic build.
@@ -26,7 +26,7 @@ Stats LOCKED by Tor 2026-12-25 (harder archetype spread). KAIRO baseline HP 100 
 - **Stats direction:** lower HP / high speed / mid power. Assigned
   HP 90 / speed 1.25× / power 1.00× in v1.3.0 — pending Tor
   confirmation, not locked.
-- **Assets:** sheet + GLB (3,572 tris) in game since v1.2.
+- **Assets:** sheet + GLB in game since v1.2; polished v1.4.0 (7,120 tris).
 
 ## BRAM — heavy grappler
 - **Look:** massive muscular man, bald, thick dark beard, olive skin.
@@ -83,13 +83,18 @@ BRAM widest/heaviest, SOLA leanest with bright yellow/white, NYX hooded
 cloak triangle, ORIN white gi + green sash, KAIRO teal hood, VEXA silver
 ponytail + crimson. All six read apart by shape and color alone.
 
-## Workstream B — done 2026-12-25
-Sheets approved by Tor; procedural GLBs built for all four (BRAM 4,464
-tris, SOLA 3,272, NYX 4,116, ORIN 3,528), parser-verified with the app's
-own GlbModel, proof renders from the model files. All six fighters wired
-into the app in v1.3.0 (select + fight, player and CPU) with the locked
-stats below. Meshy/Krypto hero renders from the sheets remain the
-quality jump (BUILD_BRIEF 2a).
+## Workstream B — done 2026-12-25; polish pass v1.4.0 (2026-12-26)
+Sheets approved by Tor; procedural GLBs built for all four, parser-verified
+with the app's own GlbModel, proof renders from the model files. All six
+fighters wired into the app in v1.3.0 (select + fight, player and CPU) with
+the locked stats below. **v1.4.0 polish pass** (`tools/polish_fighters.py`):
+all six rebuilt at higher tessellation with definition-accurate detail —
+KAIRO 7,036 / VEXA 7,120 / BRAM 8,316 / SOLA 4,824 / NYX 7,200 / ORIN 8,316
+tris, all ≤15k cap, parser-verified `sampled=false`, lineup + turnarounds
+re-rendered from the GLB files. Still flat-shaded low-poly, baked poses, no
+textures/faces beyond simple eyes — Meshy/Krypto hero renders from the
+sheets remain the quality jump (BUILD_BRIEF 2a). Stats unchanged; VEXA
+still assigned-not-locked.
 
 ## Roster stats (locked 2026-12-25)
 | Fighter | HP | Speed | Power |
@@ -108,3 +113,6 @@ lettering); SOLA jacket ON in all views (upload inconsistent); new three
 have front/front/side/back, no true 3/4. Tor uploads: VEXA
 113710_0_mh17.webp, KAIRO 113709_1_9xal.webp, ORIN 113740_2_qgjo.png,
 NYX 113739_3_1rm3.png, SOLA 113738_4_iqm1.png in workspace/user/files/.
+
+## Character upgrade v2 — v1.5.0 (2026-12-26)
+Tor: "I need characters upgraded." Sculpt layer (`tools/upgrade_fighters_v2.py`) over v1.4.0 polish: KAIRO 12,764 / VEXA 12,504 / BRAM 13,632 / SOLA 9,044 / NYX 10,280 / ORIN 12,948 tris, all ≤15k, parser-verified. Faces, muscle, layered clothing, hair strands, fingers. Still procedural low-poly baked poses, no textures/animation — below production sheets; Meshy/Krypto hero renders remain the jump. Stats unchanged; VEXA assigned-not-locked.

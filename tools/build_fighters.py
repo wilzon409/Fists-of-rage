@@ -6,7 +6,7 @@ import json, math, struct
 import numpy as np
 from PIL import Image, ImageDraw
 
-OUT = "/home/hatch/workspace/goals/vr-game-production-space/fighter-production"
+OUT = "/home/hatch/workspace/fists-of-rage/repo/assets/fighters"
 
 # ---------- geometry helpers: each part = (verts Nx3, faces Mx3, rgb) ----------
 def ellipsoid(c, r, seg=18, rings=13):

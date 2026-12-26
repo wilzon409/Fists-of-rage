@@ -19,7 +19,17 @@ delivery, version bump + build log entry for anything Tor installs.
 - GLB budget: **15,000-tri cap** per model in the current Canvas renderer
   (stride-sampled above that). Bundled models today: KAIRO 4,024, VEXA
   3,572, BRAM 4,464, SOLA 3,272, NYX 4,116, ORIN 3,528 tris.
-  Single-file GLB, feet at ground origin, centred XZ.
+  Single-file GLB, feet at ground origin, centred XZ. **v1.4.0 polish
+  (2026-12-26):** all six rebuilt higher-tessellation + detail parts via
+  `tools/polish_fighters.py` — KAIRO 7,036 / VEXA 7,120 / BRAM 8,316 /
+  SOLA 4,824 / NYX 7,200 / ORIN 8,316 tris, parser-verified, proof renders
+  from GLB files. Builders consolidated in `tools/` (build_fighters.py,
+  build_fighters_b.py, polish_fighters.py). **v1.5.0 upgrade v2
+  (2026-12-26):** sculpt layer via `tools/upgrade_fighters_v2.py` —
+  KAIRO 12,764 / VEXA 12,504 / BRAM 13,632 / SOLA 9,044 / NYX 10,280 /
+  ORIN 12,948 tris, faces/muscle/layered clothing/hair strands/fingers,
+  two-light renderer. Next quality jump remains Meshy/Krypto hero
+  renders + GLES textures (item 3), not more procedural parts.
 - Original content only. No Capcom anything, renamed or not.
 
 ---
@@ -203,3 +213,19 @@ build sheet export); nothing started.
       space updated if state changed
 - [ ] Delivery message states honest limits; target art labelled target;
       no ARCore/Fold7 claims beyond evidence
+
+## 9. Babylon web game / WebXR / target quality (added 2026-12-26)
+
+Done: Babylon.js game (vendored, zero CDN), visual bible
+(`docs/VISUAL_BIBLE.md`), Claude Code handoff
+(`docs/CLAUDE_CODE_HANDOFF.md`), WebXR tabletop mode + test script
+(`docs/WEBXR_TEST_SCRIPT.md`), target renders (`docs/target-refs/`,
+labelled target, never screenshots). Tests: combat 151/151,
+WebXR 61/61, logic 25/25 — independent verification PASS.
+
+Next, in order: (1) Tor device run — Fold7/PC browser visual check +
+WebXR walk-around footage (HTTPS required); (2) afternoon Claude Code
+polish phase per handoff Phase 0–5; (3) Meshy/TRELLIS hero models from
+sheets + Blender rig to close the target-render gap; (4) native
+Material Maker/Effekseer/Jolt swap-ins; (5) GitHub push on Tor's
+explicit go (ready-to-push list in handoff; last card declined).

@@ -1,5 +1,71 @@
 # Tabletop AR Fighter — Android App
 
+## v1.5.0 (2026-12-26) — character upgrade v2 + two-light renderer
+
+- APK: `fists-of-rage-v1.5.0.apk`, 1,000,267 B, versionCode 8 / 1.5.0,
+  package `com.tor.tabletopfighter` (installs over v1.4.0, same key),
+  CAMERA only, apksigner v2+v3 verified. All six v2 GLBs in `assets/`.
+- SHA-256: `21ff449fb35a6fdab21784c35c2a421d738de7a6fa243c7d7dae542bb1ece406`
+- Tor: "I need characters upgraded." Sculpt layer
+  (`tools/upgrade_fighters_v2.py`) over v1.4.0 polish: higher
+  tessellation, muscle masses, layered clothing shells with
+  shade-variant colors, hair strands, full faces (brows/nose/mouth/
+  ears/jaw; NYX masked brow band + cloak folds), fingers, shoe detail.
+  Tris: KAIRO 12,764 / VEXA 12,504 / BRAM 13,632 / SOLA 9,044 /
+  NYX 10,280 / ORIN 12,948 — under 15k cap, parser-verified
+  sampled=false (`v1.5.0-evidence/parser-verify.txt`), lineup +
+  turnarounds re-rendered from GLB files and read.
+- Renderer: Canvas two-light rig (warm key + cool fill + rim) +
+  contact shadow ellipse in drawModel. No GLES yet (Workstream C draft).
+- Stats unchanged; VEXA 90/1.25/1.00 assigned, NOT locked. SFX pack
+  NOT wired (Tor: tweak sounds first).
+- Emulator (30.7.3 + API 28 TCG, 720x1280): v1.4.0 -> v1.5.0
+  install-over Success both, dumpsys versionCode 8 / 1.5.0; select
+  all six v2 models (`v1.5.0-evidence/01b-select.png`), CPU select
+  BRAM vs SOLA, placement BACK clear, ROUND 1 timer 99
+  (`04-fight.png`), pressure timer 95 both health bars draining,
+  fighters on-slab (`05-fight-pressure.png`), genuine screenrecord
+  `v1.5.0-evidence/v1.5.0-fight.mp4` (171.0 s, 720x1280, 80 frames).
+  Logcat FATAL EXCEPTION 0, ANR 0, app alive at end.
+- Honest limits: slow emulator = function not performance; not
+  Fold7-tested; not ARCore; drift full-round gate still OPEN;
+  procedural low-poly, baked poses, no textures/skeletal/sound;
+  CPU only. Below production sheets — Meshy/Krypto hero renders +
+  GLES textures remain the quality jump. GitHub push pending Tor
+  explicit go (v1.4.0 card declined); nothing pushed.
+
+## v1.4.0 (2026-12-26) — character polish production pass
+
+- APK: `fists-of-rage-v1.4.0.apk`, 652,107 B, versionCode 7 / 1.4.0,
+  package `com.tor.tabletopfighter` (installs over v1.3.0, same key),
+  CAMERA only, apksigner v2+v3 verified. All six polished GLBs in
+  `assets/` (build.sh stages from `assets/fighters/`, D6).
+- SHA-256: `00f8222f696e180182fcdc6fe009bf23ff9304fbad04e95f46ab2b14ed09821d`
+- All six fighters polished per production sheets/definitions
+  (`tools/polish_fighters.py`): smoother tessellation + detail parts
+  (eyes, hair, belts/buckles, tape/wrap bands, trim, pouches, claws,
+  orb core/ring, etc.). Tris: KAIRO 7,036 / VEXA 7,120 / BRAM 8,316 /
+  SOLA 4,824 / NYX 7,200 / ORIN 8,316 — under the 15k cap,
+  parser-verified with the app's own GlbModel, proof renders
+  (lineup + turnarounds) rendered from the GLB files.
+- Renderer: backface culling in drawModel + 50 ms menu loop (fight
+  stays 16 ms). First polish cut ANR'd the TCG emulator on the select
+  screen (input timeout); fixed, rebuilt, re-verified.
+- Stats unchanged: locked spread as v1.3.0; VEXA 90/1.25/1.00 still
+  assigned pending Tor confirmation, NOT locked.
+- Emulator (30.7.3 + API 28 TCG, 720x1280): v1.3.0 -> v1.4.0
+  install-over Success both; select shows all six polished models +
+  v1.4.0 title (`v1.4.0-evidence/01b-select.png`); CPU select,
+  placement (BACK clear), BRAM vs SOLA fight FIGHT! timer 99
+  (`04-fight.png`), genuine screenrecord
+  `v1.4.0-evidence/v1.4.0-fight.mp4` (168.4 s, 720x1280, 100 frames,
+  timer 99->98, health draining, fighters on-slab).
+- Honest limits: slow emulator proves function not performance; not
+  Fold7-tested; not ARCore; drift full-round gate still OPEN;
+  flat-shaded, no textures/skeletal/sound, baked poses; CPU only.
+  Models are polished low-poly, NOT sheet quality — Meshy/Krypto
+  image-to-3D from the sheets remains the quality jump.
+
 ## v1.3.0 (2026-12-25) — all six fighters as 3D models + locked stats
 
 - APK: `fists-of-rage-v1.3.0.apk`, 394,059 B, versionCode 6 / 1.3.0,

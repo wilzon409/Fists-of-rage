@@ -48,7 +48,7 @@ import java.util.List;
 import java.util.Random;
 
 /**
- * Fists of Rage v1.3.0 — original fighters, camera area-select, solid ground slab.
+ * Fists of Rage v1.5.0 — original fighters, camera area-select, solid ground slab.
  * No third-party assets. v1.1: imported Meshy/Krypto GLB actually renders as the
  * player fighter (dependency-free parser in GlbModel.java, flat-shaded Canvas
  * renderer, no textures/bones). ARCore anchoring is still a documented next step.
@@ -349,7 +349,7 @@ public class MainActivity extends Activity implements SensorEventListener {
                 lastNs = now;
                 update(dt);
                 invalidate();
-                loopH.postDelayed(this, 16);
+                loopH.postDelayed(this, screen == SCR_FIGHT ? 16 : 50); // menus don't need 60fps; keeps input responsive
             }
         };
 
@@ -609,7 +609,7 @@ public class MainActivity extends Activity implements SensorEventListener {
         void drawSelect(Canvas cv, int w, int h) {
             p.setStyle(Paint.Style.FILL); p.setColor(0xB005070F);
             cv.drawRect(0, 0, w, h, p);
-            text(cv, "FISTS OF RAGE v1.3.0", w / 2f, h * 0.075f, h * 0.045f, 0xFFFFFFFF, Paint.Align.CENTER, true);
+            text(cv, "FISTS OF RAGE v1.5.0", w / 2f, h * 0.075f, h * 0.045f, 0xFFFFFFFF, Paint.Align.CENTER, true);
             text(cv, pickStage == 0 ? "Choose YOUR fighter" : "Choose the CPU fighter",
                  w / 2f, h * 0.135f, h * 0.032f, 0xFF2EE6A8, Paint.Align.CENTER, true);
             text(cv, ROSTER[p1Pick].name + "  vs  " + ROSTER[cpuPick].name,
@@ -893,8 +893,15 @@ public class MainActivity extends Activity implements SensorEventListener {
                     return Float.compare(depthRef[A], depthRef[B]); // far first
                 }
             });
-            // fixed light, normalized (0.35, 0.75, 0.85)
-            final float lx = 0.30f, ly = 0.64f, lz = 0.73f;
+            // v1.5.0 two-light rig: warm key + cool fill + rim, so models
+            // read sculpted instead of flat (Canvas path, no GLES yet)
+            final float lx = 0.30f, ly = 0.64f, lz = 0.73f;   // key
+            final float fx = -0.55f, fy = 0.25f, fz = 0.45f;  // fill
+            // contact shadow ellipse under the fighter
+            p.setStyle(Paint.Style.FILL);
+            p.setColor(0x55000000);
+            float shW = fh * 0.34f, shH = fh * 0.055f;
+            cv.drawOval(cx - shW, gy - shH, cx + shW, gy + shH, p);
             boolean flash = state == 4 && stateT < 0.22f;
             p.setStyle(Paint.Style.FILL);
             p.setStrokeCap(Paint.Cap.BUTT);
@@ -904,13 +911,18 @@ public class MainActivity extends Activity implements SensorEventListener {
                 float ax = mRx[i1] - mRx[i0], ay = mRy[i1] - mRy[i0], az = mRz[i1] - mRz[i0];
                 float bx = mRx[i2] - mRx[i0], by = mRy[i2] - mRy[i0], bz = mRz[i2] - mRz[i0];
                 float nx = ay * bz - az * by, ny = az * bx - ax * bz, nz = ax * by - ay * bx;
+                if (nz <= 0f) continue; // backface cull: ~half the tris, keeps Canvas renderer responsive
                 float nl = (float) Math.sqrt(nx * nx + ny * ny + nz * nz);
-                float dot = nl > 1e-9f ? (nx * lx + ny * ly + nz * lz) / nl : 0f;
-                float shade = 0.45f + 0.55f * Math.max(0f, dot);
+                float inv = nl > 1e-9f ? 1f / nl : 0f;
+                float dot = (nx * lx + ny * ly + nz * lz) * inv;
+                float fill = Math.max(0f, (nx * fx + ny * fy + nz * fz) * inv);
+                float rim = Math.max(0f, 1f - Math.abs(nz * inv)); // silhouette edge glow
+                rim = rim * rim * 0.22f;
+                float shade = 0.34f + 0.62f * Math.max(0f, dot) + 0.20f * fill;
                 int base = m.triColor[t];
-                int r = (int) (((base >> 16) & 0xFF) * shade);
-                int g = (int) (((base >> 8) & 0xFF) * shade);
-                int b = (int) ((base & 0xFF) * shade);
+                int r = Math.min(255, (int) (((base >> 16) & 0xFF) * shade + 70f * rim));
+                int g = Math.min(255, (int) (((base >> 8) & 0xFF) * shade + 95f * rim));
+                int b = Math.min(255, (int) ((base & 0xFF) * shade + 130f * rim));
                 if (flash) { r += (255 - r) * 3 / 5; g += (255 - g) * 3 / 5; b += (255 - b) * 3 / 5; }
                 p.setColor(0xFF000000 | (r << 16) | (g << 8) | b);
                 triPath.reset();
