@@ -2,6 +2,7 @@
 
 > **Start here (2026-12-31):** the game is being rebuilt in Unity for the Galaxy Z Fold7 and Quest 3.
 > Follow `docs/GAME_DESIGN.md` and `docs/REBUILD_BRIEF.md`; fighter numbers are in `design/fighters.json`.
+> AI tools: read `docs/AI_TEAM_BRIEF.md` first. Research and advise before building.
 > The hard boundaries and proof standard below still apply. The Java build steps are for the old app. Where they disagree, those files win.
 
 Agent instructions for this repository. Read this before touching anything.

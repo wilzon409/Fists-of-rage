@@ -2,6 +2,7 @@
 
 > **Start here (2026-12-31):** the game is being rebuilt in Unity for the Galaxy Z Fold7 and Quest 3.
 > Follow `docs/GAME_DESIGN.md` and `docs/REBUILD_BRIEF.md`; fighter numbers are in `design/fighters.json`.
+> AI tools: read `docs/AI_TEAM_BRIEF.md` first. Research and advise before building.
 > The Android v1.5.0 app described below is the old version, kept for reference. Where they disagree, those files win.
 
 **Original-fighter tabletop AR fighting game for the Galaxy Z Fold7.**
