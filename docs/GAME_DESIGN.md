@@ -314,7 +314,7 @@ How to read the move tables: damage already includes the fighter's power. Speed 
 | Reed Sweep | Down + Kick | 7.4 | free | 10 / 4 / 19 | 20% | Knocks down |
 | Crane Drop | Jump, then Punch or Kick | 8.4 | free | 6 / 6 / 8 | 18% | Attack from a jump |
 | Hip Turn Throw | Punch + Block | 10.5 | free | 6 / 3 / 24 | 11% | Beats blocking |
-| **Long Gale** | Special | 13.7 | 50 | 15 / 6 / 22 | 32% | Full spinning kick, the longest kick in the game |
+| **Long Gale** | Special | 13.7 | 50 | 15 / 6 / 22 | 32% | Full spinning kick, longest of any kick except his ultimate |
 | **Leaf Hop** | Forward + Special | 8.4 | 25 | 10 / 8 / 16 | 24% | Hops over low attacks into a kick |
 | **Tempest Circle** | Special + Block | 27.3 (4 hits) | 100 | 13 / 34 / 30 | 34% | Three spinning kicks in a ring of wind |
 
