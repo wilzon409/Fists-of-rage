@@ -1,5 +1,9 @@
 # BUILD_BRIEF.md — Fists of Rage next builds
 
+> **Start here (2026-12-31):** the game is being rebuilt in Unity for the Galaxy Z Fold7 and Quest 3.
+> Follow `docs/GAME_DESIGN.md` and `docs/REBUILD_BRIEF.md`; fighter numbers are in `design/fighters.json`.
+> The work queue below is for the old Java app and is on hold. Where they disagree, those files win.
+
 Prioritized work queue for coding agents. Read `AGENTS.md` first (hard
 boundaries, proof standard, build/test commands). Full state:
 `docs/FISTS_OF_RAGE_PRODUCTION.md`. Do items in order unless Tor redirects.
