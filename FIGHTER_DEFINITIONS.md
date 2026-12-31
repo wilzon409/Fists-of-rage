@@ -1,5 +1,9 @@
 # FIGHTER_DEFINITIONS.md — Fists of Rage roster
 
+> **Start here (2026-12-31):** the game is being rebuilt in Unity for the Galaxy Z Fold7 and Quest 3.
+> Follow `docs/GAME_DESIGN.md` and `docs/REBUILD_BRIEF.md`; fighter numbers are in `design/fighters.json`.
+> VEXA is now locked at 90 / 1.25 / 1.00 (Torrey, 2026-12-31). SOLA wears the jacket and shorts; NYX the short cape and flat boots. Where they disagree, those files win.
+
 Six original fighters. KAIRO/VEXA defined from their production sheets and
 FIGHTER_PRODUCTION.md; BRAM/SOLA/NYX/ORIN defined by Tor's swarm board
 2026-12-25, sheets generated to the KAIRO/VEXA standard (four angles:

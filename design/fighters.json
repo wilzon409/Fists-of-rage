@@ -1,0 +1,936 @@
+{
+  "version": 1,
+  "shared": {
+    "stepsPerSecond": 60,
+    "rounds": 3,
+    "roundSeconds": 99,
+    "energyMax": 100,
+    "blockDamage": 0.12,
+    "energyGainDealt": 0.9,
+    "energyGainTaken": 0.6,
+    "comboScaling": [
+      1,
+      1,
+      0.85,
+      0.7,
+      0.6,
+      0.5
+    ],
+    "perfectBlockSteps": 6,
+    "note": "Damage is multiplied by power. Reach is a fraction of arena width, so resizing the arena never changes a fight."
+  },
+  "fighters": {
+    "kairo": {
+      "role": "All-rounder",
+      "hp": 100,
+      "speed": 1.0,
+      "power": 1.0,
+      "colors": "teal, black",
+      "passive": "Third clean hit in a row charges the gauntlets. The next Pulse Shot flies 40% faster.",
+      "normals": [
+        {
+          "name": "Relay Jab",
+          "input": "Punch",
+          "hits": [
+            6
+          ],
+          "damage": 6,
+          "energy": 0,
+          "startup": 5,
+          "active": 3,
+          "recovery": 10,
+          "reach": 0.145,
+          "kind": "strike",
+          "note": "Fast poke, starts combos"
+        },
+        {
+          "name": "Side Kick",
+          "input": "Kick",
+          "hits": [
+            9
+          ],
+          "damage": 9,
+          "energy": 0,
+          "startup": 8,
+          "active": 4,
+          "recovery": 15,
+          "reach": 0.165,
+          "kind": "strike",
+          "note": "Main damage button"
+        },
+        {
+          "name": "Gauntlet Cross",
+          "input": "Forward + Punch",
+          "hits": [
+            11
+          ],
+          "damage": 11,
+          "energy": 0,
+          "startup": 14,
+          "active": 4,
+          "recovery": 20,
+          "reach": 0.17,
+          "kind": "strike",
+          "note": "Heavy, big knockback"
+        },
+        {
+          "name": "Ankle Cut",
+          "input": "Down + Kick",
+          "hits": [
+            7
+          ],
+          "damage": 7,
+          "energy": 0,
+          "startup": 9,
+          "active": 4,
+          "recovery": 18,
+          "reach": 0.165,
+          "kind": "low",
+          "note": "Knocks down"
+        },
+        {
+          "name": "Falling Knee",
+          "input": "Jump, then Punch or Kick",
+          "hits": [
+            8
+          ],
+          "damage": 8,
+          "energy": 0,
+          "startup": 6,
+          "active": 6,
+          "recovery": 8,
+          "reach": 0.15,
+          "kind": "air",
+          "note": "Attack from a jump"
+        },
+        {
+          "name": "Shoulder Toss",
+          "input": "Punch + Block",
+          "hits": [
+            10
+          ],
+          "damage": 10,
+          "energy": 0,
+          "startup": 6,
+          "active": 3,
+          "recovery": 24,
+          "reach": 0.11,
+          "kind": "grab",
+          "note": "Beats blocking"
+        }
+      ],
+      "specials": [
+        {
+          "name": "Pulse Shot",
+          "input": "Special",
+          "hits": [
+            13
+          ],
+          "damage": 13,
+          "energy": 50,
+          "startup": 14,
+          "active": 0,
+          "recovery": 22,
+          "reach": 1.0,
+          "kind": "projectile",
+          "note": "Teal orb that crosses the arena"
+        },
+        {
+          "name": "Rising Arc",
+          "input": "Forward + Special",
+          "hits": [
+            9
+          ],
+          "damage": 9,
+          "energy": 25,
+          "startup": 5,
+          "active": 8,
+          "recovery": 26,
+          "reach": 0.13,
+          "kind": "strike",
+          "note": "Uppercut that beats jumps"
+        },
+        {
+          "name": "Overcharge",
+          "input": "Special + Block",
+          "hits": [
+            4,
+            4,
+            4,
+            4,
+            10
+          ],
+          "damage": 26,
+          "energy": 100,
+          "startup": 18,
+          "active": 30,
+          "recovery": 30,
+          "reach": 0.8,
+          "kind": "ultimate",
+          "note": "Both gauntlets fire one wide beam"
+        }
+      ]
+    },
+    "vexa": {
+      "role": "Kick speedster",
+      "hp": 90,
+      "speed": 1.25,
+      "power": 1.0,
+      "colors": "crimson, black, silver",
+      "passive": "A kick that lands can flow into one more kick without waiting.",
+      "normals": [
+        {
+          "name": "Backhand",
+          "input": "Punch",
+          "hits": [
+            6
+          ],
+          "damage": 6,
+          "energy": 0,
+          "startup": 5,
+          "active": 3,
+          "recovery": 9,
+          "reach": 0.135,
+          "kind": "strike",
+          "note": "Fast poke, starts combos"
+        },
+        {
+          "name": "Snap Kick",
+          "input": "Kick",
+          "hits": [
+            9
+          ],
+          "damage": 9,
+          "energy": 0,
+          "startup": 7,
+          "active": 4,
+          "recovery": 13,
+          "reach": 0.185,
+          "kind": "strike",
+          "note": "Main damage button"
+        },
+        {
+          "name": "Axe Heel",
+          "input": "Forward + Punch",
+          "hits": [
+            11
+          ],
+          "damage": 11,
+          "energy": 0,
+          "startup": 13,
+          "active": 4,
+          "recovery": 18,
+          "reach": 0.19,
+          "kind": "strike",
+          "note": "Heavy, big knockback"
+        },
+        {
+          "name": "Ribbon Sweep",
+          "input": "Down + Kick",
+          "hits": [
+            7
+          ],
+          "damage": 7,
+          "energy": 0,
+          "startup": 8,
+          "active": 4,
+          "recovery": 16,
+          "reach": 0.18,
+          "kind": "low",
+          "note": "Knocks down"
+        },
+        {
+          "name": "Dive Heel",
+          "input": "Jump, then Punch or Kick",
+          "hits": [
+            8
+          ],
+          "damage": 8,
+          "energy": 0,
+          "startup": 5,
+          "active": 6,
+          "recovery": 8,
+          "reach": 0.17,
+          "kind": "air",
+          "note": "Attack from a jump"
+        },
+        {
+          "name": "Leg Lock Throw",
+          "input": "Punch + Block",
+          "hits": [
+            10
+          ],
+          "damage": 10,
+          "energy": 0,
+          "startup": 6,
+          "active": 3,
+          "recovery": 24,
+          "reach": 0.105,
+          "kind": "grab",
+          "note": "Beats blocking"
+        }
+      ],
+      "specials": [
+        {
+          "name": "Crescent Wheel",
+          "input": "Special",
+          "hits": [
+            7,
+            6
+          ],
+          "damage": 13,
+          "energy": 50,
+          "startup": 11,
+          "active": 12,
+          "recovery": 20,
+          "reach": 0.21,
+          "kind": "strike",
+          "note": "Spinning high kick, two hits"
+        },
+        {
+          "name": "Ribbon Step",
+          "input": "Forward + Special",
+          "hits": [
+            8
+          ],
+          "damage": 8,
+          "energy": 25,
+          "startup": 9,
+          "active": 8,
+          "recovery": 16,
+          "reach": 0.25,
+          "kind": "low",
+          "note": "Slides under projectiles"
+        },
+        {
+          "name": "Red Cyclone",
+          "input": "Special + Block",
+          "hits": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            6
+          ],
+          "damage": 26,
+          "energy": 100,
+          "startup": 10,
+          "active": 36,
+          "recovery": 30,
+          "reach": 0.22,
+          "kind": "ultimate",
+          "note": "Handstand spin, ends in a launch"
+        }
+      ]
+    },
+    "bram": {
+      "role": "Heavy grappler",
+      "hp": 130,
+      "speed": 0.7,
+      "power": 1.4,
+      "colors": "dark olive, black, off-white",
+      "passive": "His heavy attack does not stop when hit by a single punch.",
+      "normals": [
+        {
+          "name": "Palm Shove",
+          "input": "Punch",
+          "hits": [
+            6
+          ],
+          "damage": 6,
+          "energy": 0,
+          "startup": 7,
+          "active": 3,
+          "recovery": 12,
+          "reach": 0.15,
+          "kind": "strike",
+          "note": "Fast poke, starts combos"
+        },
+        {
+          "name": "Stomp Kick",
+          "input": "Kick",
+          "hits": [
+            9
+          ],
+          "damage": 9,
+          "energy": 0,
+          "startup": 11,
+          "active": 4,
+          "recovery": 19,
+          "reach": 0.15,
+          "kind": "strike",
+          "note": "Main damage button"
+        },
+        {
+          "name": "Anvil Hook",
+          "input": "Forward + Punch",
+          "hits": [
+            11
+          ],
+          "damage": 11,
+          "energy": 0,
+          "startup": 17,
+          "active": 4,
+          "recovery": 24,
+          "reach": 0.18,
+          "kind": "strike",
+          "note": "Heavy, big knockback"
+        },
+        {
+          "name": "Boot Rake",
+          "input": "Down + Kick",
+          "hits": [
+            7
+          ],
+          "damage": 7,
+          "energy": 0,
+          "startup": 12,
+          "active": 4,
+          "recovery": 22,
+          "reach": 0.155,
+          "kind": "low",
+          "note": "Knocks down"
+        },
+        {
+          "name": "Body Splash",
+          "input": "Jump, then Punch or Kick",
+          "hits": [
+            8
+          ],
+          "damage": 8,
+          "energy": 0,
+          "startup": 8,
+          "active": 6,
+          "recovery": 8,
+          "reach": 0.14,
+          "kind": "air",
+          "note": "Attack from a jump"
+        },
+        {
+          "name": "Bear Lift",
+          "input": "Punch + Block",
+          "hits": [
+            10
+          ],
+          "damage": 10,
+          "energy": 0,
+          "startup": 5,
+          "active": 3,
+          "recovery": 24,
+          "reach": 0.135,
+          "kind": "grab",
+          "note": "Beats blocking"
+        }
+      ],
+      "specials": [
+        {
+          "name": "Quarry Slam",
+          "input": "Special",
+          "hits": [
+            13
+          ],
+          "damage": 13,
+          "energy": 50,
+          "startup": 8,
+          "active": 4,
+          "recovery": 34,
+          "reach": 0.14,
+          "kind": "grab",
+          "note": "Lifts and slams. Cannot be blocked, can be jumped"
+        },
+        {
+          "name": "Iron Shoulder",
+          "input": "Forward + Special",
+          "hits": [
+            9
+          ],
+          "damage": 9,
+          "energy": 25,
+          "startup": 14,
+          "active": 14,
+          "recovery": 24,
+          "reach": 0.3,
+          "kind": "strike",
+          "note": "Charge that absorbs one hit"
+        },
+        {
+          "name": "Mountain Drop",
+          "input": "Special + Block",
+          "hits": [
+            8,
+            18
+          ],
+          "damage": 26,
+          "energy": 100,
+          "startup": 9,
+          "active": 4,
+          "recovery": 40,
+          "reach": 0.16,
+          "kind": "ultimate",
+          "note": "Leaping slam that cracks the arena"
+        }
+      ]
+    },
+    "sola": {
+      "role": "Rushdown",
+      "hp": 80,
+      "speed": 1.4,
+      "power": 0.8,
+      "colors": "yellow, white",
+      "passive": "Dashing before an attack adds 20% reach.",
+      "normals": [
+        {
+          "name": "Flash Jab",
+          "input": "Punch",
+          "hits": [
+            6
+          ],
+          "damage": 6,
+          "energy": 0,
+          "startup": 4,
+          "active": 3,
+          "recovery": 8,
+          "reach": 0.13,
+          "kind": "strike",
+          "note": "Fast poke, starts combos"
+        },
+        {
+          "name": "Shin Snap",
+          "input": "Kick",
+          "hits": [
+            9
+          ],
+          "damage": 9,
+          "energy": 0,
+          "startup": 7,
+          "active": 4,
+          "recovery": 12,
+          "reach": 0.15,
+          "kind": "strike",
+          "note": "Main damage button"
+        },
+        {
+          "name": "Sunrise Hook",
+          "input": "Forward + Punch",
+          "hits": [
+            11
+          ],
+          "damage": 11,
+          "energy": 0,
+          "startup": 11,
+          "active": 4,
+          "recovery": 17,
+          "reach": 0.16,
+          "kind": "strike",
+          "note": "Heavy, big knockback"
+        },
+        {
+          "name": "Low Dart",
+          "input": "Down + Kick",
+          "hits": [
+            7
+          ],
+          "damage": 7,
+          "energy": 0,
+          "startup": 8,
+          "active": 4,
+          "recovery": 15,
+          "reach": 0.15,
+          "kind": "low",
+          "note": "Knocks down"
+        },
+        {
+          "name": "Skip Knee",
+          "input": "Jump, then Punch or Kick",
+          "hits": [
+            8
+          ],
+          "damage": 8,
+          "energy": 0,
+          "startup": 5,
+          "active": 6,
+          "recovery": 8,
+          "reach": 0.14,
+          "kind": "air",
+          "note": "Attack from a jump"
+        },
+        {
+          "name": "Arm Drag",
+          "input": "Punch + Block",
+          "hits": [
+            10
+          ],
+          "damage": 10,
+          "energy": 0,
+          "startup": 6,
+          "active": 3,
+          "recovery": 24,
+          "reach": 0.1,
+          "kind": "grab",
+          "note": "Beats blocking"
+        }
+      ],
+      "specials": [
+        {
+          "name": "Sunburst Rush",
+          "input": "Special",
+          "hits": [
+            3,
+            2,
+            2,
+            3,
+            3
+          ],
+          "damage": 13,
+          "energy": 50,
+          "startup": 9,
+          "active": 20,
+          "recovery": 20,
+          "reach": 0.35,
+          "kind": "strike",
+          "note": "Five-hit dash"
+        },
+        {
+          "name": "Flash Elbow",
+          "input": "Forward + Special",
+          "hits": [
+            8
+          ],
+          "damage": 8,
+          "energy": 25,
+          "startup": 6,
+          "active": 6,
+          "recovery": 18,
+          "reach": 0.22,
+          "kind": "strike",
+          "note": "Very fast lunge"
+        },
+        {
+          "name": "Solar Flurry",
+          "input": "Special + Block",
+          "hits": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            8
+          ],
+          "damage": 26,
+          "energy": 100,
+          "startup": 8,
+          "active": 44,
+          "recovery": 30,
+          "reach": 0.3,
+          "kind": "ultimate",
+          "note": "Ten strikes, last one launches"
+        }
+      ]
+    },
+    "nyx": {
+      "role": "Counter-fighter",
+      "hp": 95,
+      "speed": 1.2,
+      "power": 1.0,
+      "colors": "black, violet",
+      "passive": "A perfectly timed block gives 10 extra energy.",
+      "normals": [
+        {
+          "name": "Veil Strike",
+          "input": "Punch",
+          "hits": [
+            6
+          ],
+          "damage": 6,
+          "energy": 0,
+          "startup": 5,
+          "active": 3,
+          "recovery": 10,
+          "reach": 0.14,
+          "kind": "strike",
+          "note": "Fast poke, starts combos"
+        },
+        {
+          "name": "Hook Kick",
+          "input": "Kick",
+          "hits": [
+            9
+          ],
+          "damage": 9,
+          "energy": 0,
+          "startup": 8,
+          "active": 4,
+          "recovery": 14,
+          "reach": 0.16,
+          "kind": "strike",
+          "note": "Main damage button"
+        },
+        {
+          "name": "Twin Palm",
+          "input": "Forward + Punch",
+          "hits": [
+            11
+          ],
+          "damage": 11,
+          "energy": 0,
+          "startup": 14,
+          "active": 4,
+          "recovery": 19,
+          "reach": 0.175,
+          "kind": "strike",
+          "note": "Heavy, big knockback"
+        },
+        {
+          "name": "Shade Sweep",
+          "input": "Down + Kick",
+          "hits": [
+            7
+          ],
+          "damage": 7,
+          "energy": 0,
+          "startup": 9,
+          "active": 4,
+          "recovery": 17,
+          "reach": 0.165,
+          "kind": "low",
+          "note": "Knocks down"
+        },
+        {
+          "name": "Night Drop",
+          "input": "Jump, then Punch or Kick",
+          "hits": [
+            8
+          ],
+          "damage": 8,
+          "energy": 0,
+          "startup": 6,
+          "active": 6,
+          "recovery": 8,
+          "reach": 0.15,
+          "kind": "air",
+          "note": "Attack from a jump"
+        },
+        {
+          "name": "Cloak Throw",
+          "input": "Punch + Block",
+          "hits": [
+            10
+          ],
+          "damage": 10,
+          "energy": 0,
+          "startup": 6,
+          "active": 3,
+          "recovery": 24,
+          "reach": 0.11,
+          "kind": "grab",
+          "note": "Beats blocking"
+        }
+      ],
+      "specials": [
+        {
+          "name": "Shadow-Step",
+          "input": "Special",
+          "hits": [
+            13
+          ],
+          "damage": 13,
+          "energy": 50,
+          "startup": 16,
+          "active": 5,
+          "recovery": 20,
+          "reach": 0.4,
+          "kind": "strike",
+          "note": "Vanishes, reappears behind and strikes"
+        },
+        {
+          "name": "Veil Counter",
+          "input": "Forward + Special",
+          "hits": [
+            9
+          ],
+          "damage": 9,
+          "energy": 25,
+          "startup": 3,
+          "active": 24,
+          "recovery": 22,
+          "reach": 0.15,
+          "kind": "counter",
+          "note": "Catches a punch or kick and returns it"
+        },
+        {
+          "name": "Eclipse",
+          "input": "Special + Block",
+          "hits": [
+            5,
+            5,
+            5,
+            11
+          ],
+          "damage": 26,
+          "energy": 100,
+          "startup": 12,
+          "active": 30,
+          "recovery": 30,
+          "reach": 0.45,
+          "kind": "ultimate",
+          "note": "Arena goes dark, three shadow hits, then the real one"
+        }
+      ]
+    },
+    "orin": {
+      "role": "Long-range kicker",
+      "hp": 100,
+      "speed": 1.0,
+      "power": 1.05,
+      "colors": "white, green, dark grey",
+      "passive": "Kicks that land at full reach do 15% more damage.",
+      "normals": [
+        {
+          "name": "Straight Palm",
+          "input": "Punch",
+          "hits": [
+            6
+          ],
+          "damage": 6,
+          "energy": 0,
+          "startup": 6,
+          "active": 3,
+          "recovery": 10,
+          "reach": 0.14,
+          "kind": "strike",
+          "note": "Fast poke, starts combos"
+        },
+        {
+          "name": "Long Side Kick",
+          "input": "Kick",
+          "hits": [
+            9
+          ],
+          "damage": 9,
+          "energy": 0,
+          "startup": 9,
+          "active": 4,
+          "recovery": 16,
+          "reach": 0.21,
+          "kind": "strike",
+          "note": "Main damage button"
+        },
+        {
+          "name": "Turning Heel",
+          "input": "Forward + Punch",
+          "hits": [
+            11
+          ],
+          "damage": 11,
+          "energy": 0,
+          "startup": 15,
+          "active": 4,
+          "recovery": 21,
+          "reach": 0.22,
+          "kind": "strike",
+          "note": "Heavy, big knockback"
+        },
+        {
+          "name": "Reed Sweep",
+          "input": "Down + Kick",
+          "hits": [
+            7
+          ],
+          "damage": 7,
+          "energy": 0,
+          "startup": 10,
+          "active": 4,
+          "recovery": 19,
+          "reach": 0.2,
+          "kind": "low",
+          "note": "Knocks down"
+        },
+        {
+          "name": "Crane Drop",
+          "input": "Jump, then Punch or Kick",
+          "hits": [
+            8
+          ],
+          "damage": 8,
+          "energy": 0,
+          "startup": 6,
+          "active": 6,
+          "recovery": 8,
+          "reach": 0.18,
+          "kind": "air",
+          "note": "Attack from a jump"
+        },
+        {
+          "name": "Hip Turn Throw",
+          "input": "Punch + Block",
+          "hits": [
+            10
+          ],
+          "damage": 10,
+          "energy": 0,
+          "startup": 6,
+          "active": 3,
+          "recovery": 24,
+          "reach": 0.11,
+          "kind": "grab",
+          "note": "Beats blocking"
+        }
+      ],
+      "specials": [
+        {
+          "name": "Long Gale",
+          "input": "Special",
+          "hits": [
+            13
+          ],
+          "damage": 13,
+          "energy": 50,
+          "startup": 15,
+          "active": 6,
+          "recovery": 22,
+          "reach": 0.32,
+          "kind": "strike",
+          "note": "Full spinning kick, the longest kick in the game"
+        },
+        {
+          "name": "Leaf Hop",
+          "input": "Forward + Special",
+          "hits": [
+            8
+          ],
+          "damage": 8,
+          "energy": 25,
+          "startup": 10,
+          "active": 8,
+          "recovery": 16,
+          "reach": 0.24,
+          "kind": "strike",
+          "note": "Hops over low attacks into a kick"
+        },
+        {
+          "name": "Tempest Circle",
+          "input": "Special + Block",
+          "hits": [
+            5,
+            5,
+            5,
+            11
+          ],
+          "damage": 26,
+          "energy": 100,
+          "startup": 13,
+          "active": 34,
+          "recovery": 30,
+          "reach": 0.34,
+          "kind": "ultimate",
+          "note": "Three spinning kicks in a ring of wind"
+        }
+      ]
+    }
+  }
+}

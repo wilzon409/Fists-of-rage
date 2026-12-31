@@ -1,5 +1,9 @@
 # AGENTS.md — Fists of Rage
 
+> **Start here (2026-12-31):** the game is being rebuilt in Unity for the Galaxy Z Fold7 and Quest 3.
+> Follow `docs/GAME_DESIGN.md` and `docs/REBUILD_BRIEF.md`; fighter numbers are in `design/fighters.json`.
+> The hard boundaries and proof standard below still apply. The Java build steps are for the old app. Where they disagree, those files win.
+
 Agent instructions for this repository. Read this before touching anything.
 Full project record: `docs/FISTS_OF_RAGE_PRODUCTION.md` (the production
 bible). Next work queue: `BUILD_BRIEF.md`. Repo layout: `REPO_SETUP.md`.
