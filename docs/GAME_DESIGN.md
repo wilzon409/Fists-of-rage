@@ -179,7 +179,9 @@ How to read the move tables: damage already includes the fighter's power. Speed 
 | **Overcharge** | Special + Block | 26 (5 hits) | 100 | 18 / 30 / 30 | 80% | Both gauntlets fire one wide beam |
 
 **Arena: Skyline Relay.** A rooftop at night, with antenna towers, wet concrete and small lit windows dropping away below the counter. Rain that lands only inside the arena.
+
 **Arena event:** a relay tower charges up. The next fighter to touch it gains 15 energy.
+
 **Effects and sound:** teal arcs, electric hum, sharp synth cracks.
 
 ### VEXA, the kick speedster
@@ -205,7 +207,9 @@ How to read the move tables: damage already includes the fighter's power. Speed 
 | **Red Cyclone** | Special + Block | 26 (6 hits) | 100 | 10 / 36 / 30 | 22% | Handstand spin, ends in a launch |
 
 **Arena: Crimson Stage.** A small theater with red curtains, brass footlights and a polished black floor that mirrors the fighters.
+
 **Arena event:** a spotlight sweeps the floor. Standing in it earns energy 50% faster.
+
 **Effects and sound:** red ribbon trails, whip cracks, a crowd that reacts to combos.
 
 ### BRAM, the heavy grappler
@@ -231,7 +235,9 @@ How to read the move tables: damage already includes the fighter's power. Speed 
 | **Mountain Drop** | Special + Block | 36.4 (2 hits) | 100 | 9 / 4 / 40 | 16% | Leaping slam that cracks the arena |
 
 **Arena: The Foundry.** An iron ring around a working forge, with hanging chains and channels of glowing metal sunk into the counter.
+
 **Arena event:** steam vents hiss, then push anyone standing on them upward.
+
 **Effects and sound:** orange sparks, stone dust, deep metal thuds.
 
 ### SOLA, the rushdown fighter
@@ -257,7 +263,9 @@ How to read the move tables: damage already includes the fighter's power. Speed 
 | **Solar Flurry** | Special + Block | 20.8 (10 hits) | 100 | 8 / 44 / 30 | 30% | Ten strikes, last one launches |
 
 **Arena: Sunrise Court.** A painted street court on a desert cliff, with a low sun, a chain fence and warm dust in the light.
+
 **Arena event:** painted strips light up. Dashing over one makes that dash go twice as far.
+
 **Effects and sound:** gold streaks, quick claps, sneaker squeaks.
 
 ### NYX, the counter-fighter
@@ -283,7 +291,9 @@ How to read the move tables: damage already includes the fighter's power. Speed 
 | **Eclipse** | Special + Block | 26 (4 hits) | 100 | 12 / 30 / 30 | 45% | Arena goes dark, three shadow hits, then the real one |
 
 **Arena: Moonwell Ruins.** Broken pillars around a deep, glowing well that looks cut into your counter. Violet fog spills over the edge.
+
 **Arena event:** the lanterns go out for three seconds. Only eyes, effects and outlines can be seen.
+
 **Effects and sound:** violet smoke, soft whispers, a sudden silence before each strike.
 
 ### ORIN, the long-range kicker
@@ -304,12 +314,14 @@ How to read the move tables: damage already includes the fighter's power. Speed 
 | Reed Sweep | Down + Kick | 7.4 | free | 10 / 4 / 19 | 20% | Knocks down |
 | Crane Drop | Jump, then Punch or Kick | 8.4 | free | 6 / 6 / 8 | 18% | Attack from a jump |
 | Hip Turn Throw | Punch + Block | 10.5 | free | 6 / 3 / 24 | 11% | Beats blocking |
-| **Long Gale** | Special | 13.7 | 50 | 15 / 6 / 22 | 32% | Full spinning kick, longest reach in the game |
+| **Long Gale** | Special | 13.7 | 50 | 15 / 6 / 22 | 32% | Full spinning kick, the longest kick in the game |
 | **Leaf Hop** | Forward + Special | 8.4 | 25 | 10 / 8 / 16 | 24% | Hops over low attacks into a kick |
 | **Tempest Circle** | Special + Block | 27.3 (4 hits) | 100 | 13 / 34 / 30 | 34% | Three spinning kicks in a ring of wind |
 
 **Arena: Windwater Dojo.** A wooden platform in a bamboo garden, with a stream that runs across and falls off the edge of your counter.
+
 **Arena event:** a gust blows for four seconds. Moving with it is faster and moving against it is slower.
+
 **Effects and sound:** green leaves, rushing wind, wooden knocks.
 
 ## 8. Things that appear in the fight zone
