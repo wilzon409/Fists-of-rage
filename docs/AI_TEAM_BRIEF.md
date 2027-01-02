@@ -26,6 +26,7 @@ There are six original fighters. Each has a real fighting style, nine moves, one
 3. `docs/ART_PROMPTS.md`: correct terms and ready-made prompts
 4. `docs/REBUILD_BRIEF.md`: what exists, what is missing, what was wrong before
 5. `docs/GRAPHICS_UPGRADE.md`: advanced graphics terms, prompts and the finished standard
+6. `docs/CHARACTER_BUILD_SPEC.md`: exact mesh, skin, skeleton and move settings
 
 ## 3. Already decided
 
@@ -115,4 +116,4 @@ Write only in your own file. Use `docs/suggestions/TEMPLATE.md`.
 
 ## 9. Prompt for Codex
 
-> Pull this repo. Read AGENTS.md and docs/AI_TEAM_BRIEF.md, then the five files it lists. Do not build anything yet. Research better free tools and open repos for each job in section 6, checking licenses and whether they run on an RTX 5070 Ti with 16 GB. Write your findings in docs/suggestions/codex.md using the template. End with your top pick for each job, the first three build steps, and anything in the design you think is wrong. Then show me a short plain-English summary and wait for my yes.
+> Pull this repo. Read AGENTS.md and docs/AI_TEAM_BRIEF.md, then the six files it lists. Do not build anything yet. Research better free tools and open repos for each job in section 6, checking licenses and whether they run on an RTX 5070 Ti with 16 GB. Write your findings in docs/suggestions/codex.md using the template. End with your top pick for each job, the first three build steps, and anything in the design you think is wrong. Then show me a short plain-English summary and wait for my yes.
